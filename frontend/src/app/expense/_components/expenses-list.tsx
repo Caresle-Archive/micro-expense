@@ -1,6 +1,45 @@
-import { Button } from "@heroui/react"
+import {
+	Button,
+	Dropdown,
+	DropdownItem,
+	DropdownMenu,
+	DropdownTrigger,
+} from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
+import { useExpenseDeleteStore } from "../_states/expense-delete.state"
+
+const ExpenseItemActions = () => {
+	const { update: updateEdit } = useExpenseStore(state => state)
+	const { update: updateDelete } = useExpenseDeleteStore(state => state)
+	return (
+		<Dropdown>
+			<DropdownTrigger>
+				<Button isIconOnly size="sm" variant="bordered">
+					<Icons.Actions.MenuHorizontal className="size-4" />
+				</Button>
+			</DropdownTrigger>
+			<DropdownMenu aria-label="Static Actions">
+				<DropdownItem
+					key="edit"
+					startContent={<Icons.Actions.Edit className="size-4" />}
+					onPress={() => updateEdit({ show: true, isEdit: true, item: {} })}
+				>
+					Edit expense
+				</DropdownItem>
+				<DropdownItem
+					color="danger"
+					key="delete"
+					onPress={() => updateDelete({ show: true })}
+					className="text-red-500"
+					startContent={<Icons.Actions.Delete className="size-4" />}
+				>
+					Delete expense
+				</DropdownItem>
+			</DropdownMenu>
+		</Dropdown>
+	)
+}
 
 const ExpenseItem = () => {
 	const { update } = useExpenseStore(state => state)
@@ -20,9 +59,7 @@ const ExpenseItem = () => {
 				>
 					Expense 1
 				</div>
-				<Button isIconOnly size="sm" variant="ghost">
-					<Icons.Actions.MenuHorizontal className="size-4" />
-				</Button>
+				<ExpenseItemActions />
 			</div>
 		</div>
 	)

@@ -19,7 +19,12 @@ const Form = () => {
 			<Input label="Description" />
 			<Autocomplete label={"Select a Category"}>
 				{["Food", "Transportation", "Others"].map(category => (
-					<AutocompleteItem key={category}>{category}</AutocompleteItem>
+					<AutocompleteItem
+						key={category}
+						startContent={<Icons.Actions.Add className="size-4" />}
+					>
+						{category}
+					</AutocompleteItem>
 				))}
 			</Autocomplete>
 			<Input label="Date" type="date" />
