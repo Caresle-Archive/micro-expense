@@ -1,6 +1,7 @@
 import {
 	LuCirclePlus,
 	LuEllipsis,
+	LuFileDown,
 	LuPencil,
 	LuSearch,
 	LuTrash2,
@@ -13,6 +14,9 @@ const Icons = {
 		Edit: LuPencil,
 		Delete: LuTrash2,
 		MenuHorizontal: LuEllipsis,
+	},
+	Misc: {
+		FileDownload: LuFileDown,
 	},
 }
 

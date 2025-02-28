@@ -1,3 +1,27 @@
+import MainLayout from "../../components/layouts/main-layout"
+import ExpenseModal from "./_components/_modals/expense-modal"
+import ExpensesActions from "./_components/expenses-actions"
+import ExpensesList from "./_components/expenses-list"
+
+const Header = () => {
+	return (
+		<div className="bg-white rounded-lg shadow p-2">
+			<h1 className="text-lg font-semibold">Expenses</h1>
+		</div>
+	)
+}
+
 export default function ExpensePage() {
-	return <div>ExpensePage</div>
+	return (
+		<MainLayout className="flex flex-col gap-2 overflow-y-auto">
+			{/* Modals */}
+			<ExpenseModal />
+			{/* Content */}
+			<Header />
+			<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto">
+				<ExpensesActions />
+				<ExpensesList />
+			</div>
+		</MainLayout>
+	)
 }
