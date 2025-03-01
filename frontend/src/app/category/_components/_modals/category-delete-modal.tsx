@@ -7,9 +7,25 @@ import {
 	ModalHeader,
 } from "@heroui/react"
 import { useCateogryDeleteStore } from "../../_states/category-delete.state"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import CategoryService from "../../../../services/category.service"
+import { CategoryEntity } from "../../../../entities/category.entity"
+import { QueryKeys } from "../../../../constants/queryKeys"
 
 export default function CategoryDeleteModal() {
-	const { show, update } = useCateogryDeleteStore(state => state)
+	const { show, update, item } = useCateogryDeleteStore(state => state)
+	const queryClient = useQueryClient()
+
+	const mut = useMutation({
+		mutationFn: () => CategoryService.deleteCategory(item.id),
+		onSuccess: () => {
+			update({ show: false, item: {} as CategoryEntity })
+			queryClient.invalidateQueries({
+				queryKey: [QueryKeys.CATEGORIES],
+			})
+		},
+	})
+
 	return (
 		<Modal
 			isOpen={show}
@@ -23,7 +39,12 @@ export default function CategoryDeleteModal() {
 					<Button variant="ghost" onPress={() => update({ show: false })}>
 						Cancel
 					</Button>
-					<Button variant="solid" color="primary">
+					<Button
+						variant="solid"
+						color="danger"
+						onPress={() => mut.mutate()}
+						disabled={mut.isPending}
+					>
 						Confirm
 					</Button>
 				</ModalFooter>
