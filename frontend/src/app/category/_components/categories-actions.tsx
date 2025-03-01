@@ -1,6 +1,7 @@
 import { Button, Input } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useCateogryStore } from "../_states/category.state"
+import { CategoryEntity } from "../../../entities/category.entity"
 
 const FilterActions = () => {
 	const { update } = useCateogryStore(state => state)
@@ -8,7 +9,9 @@ const FilterActions = () => {
 		<div>
 			<Button
 				color="primary"
-				onPress={() => update({ show: true })}
+				onPress={() =>
+					update({ show: true, item: {} as CategoryEntity, isEdit: false })
+				}
 				startContent={<Icons.Actions.Add className="size-4" />}
 			>
 				Add
