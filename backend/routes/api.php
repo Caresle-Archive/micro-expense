@@ -6,3 +6,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::get('/', fn () => "Welcome to MICRO EXPENSE API");
+
+Route::prefix('v1')->group(function () {
+    require __DIR__ . '/v1/category.php';
+});
