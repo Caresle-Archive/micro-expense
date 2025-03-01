@@ -1,5 +1,6 @@
 import {
 	LuCirclePlus,
+	LuCroissant,
 	LuEllipsis,
 	LuFileDown,
 	LuPencil,
@@ -17,6 +18,9 @@ const Icons = {
 	},
 	Misc: {
 		FileDownload: LuFileDown,
+	},
+	CategoryIcons: {
+		Food: LuCroissant,
 	},
 }
 
