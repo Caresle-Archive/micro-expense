@@ -5,15 +5,18 @@ import { BrowserRouter, Route, Routes } from "react-router"
 import HomePage from "./app/page"
 import CategoryPage from "./app/category/page"
 import ExpensePage from "./app/expense/page"
+import Providers from "./providers/providers"
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<BrowserRouter>
-			<Routes>
-				<Route path="/" element={<HomePage />} />
-				<Route path="/categories" element={<CategoryPage />} />
-				<Route path="/expenses" element={<ExpensePage />} />
-			</Routes>
-		</BrowserRouter>
+		<Providers>
+			<BrowserRouter>
+				<Routes>
+					<Route path="/" element={<HomePage />} />
+					<Route path="/categories" element={<CategoryPage />} />
+					<Route path="/expenses" element={<ExpensePage />} />
+				</Routes>
+			</BrowserRouter>
+		</Providers>
 	</StrictMode>
 )
