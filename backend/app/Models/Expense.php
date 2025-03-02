@@ -15,5 +15,6 @@ class Expense extends Model
         'currency',
         'notes',
         'dollar_price',
+        'stamp'
     ];
 }

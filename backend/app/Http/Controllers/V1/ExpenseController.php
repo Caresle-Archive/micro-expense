@@ -4,6 +4,7 @@ namespace App\Http\Controllers\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ExpenseRequest;
+use App\Http\Resources\ExpenseResource;
 use App\Models\Expense;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class ExpenseController extends Controller
     public function index(Request $request)
     {
         $expenses = Expense::orderBy('created_at', 'desc')->limit(100)->get();
-        return $expenses;
+        return ExpenseResource::collection($expenses);
     }
 
     public function store(ExpenseRequest $request)
@@ -20,9 +21,9 @@ class ExpenseController extends Controller
         $validated = $request->validated();
 
         $validated['dollar_price'] = -1;
-        Expense::create($validated);
+        $created = Expense::create($validated);
 
-        return response()->json($validated);
+        return response()->json(new ExpenseResource($created));
     }
 
     public function update(ExpenseRequest $request, Expense $expense)
@@ -33,12 +34,12 @@ class ExpenseController extends Controller
 
         $validated["id"] = $expense->id;
 
-        return $validated;
+        return new ExpenseResource($validated);
     }
 
     public function destroy(Expense $expense)
     {
         $expense->delete();
-        return $expense;
+        return new ExpenseResource($expense);
     }
 }
