@@ -6,12 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redis;
 
 class CategoryController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Category::orderBy('id')->get();
+        $cache_data = Redis::get('categories');
+        if (isset($cache_data)) {
+            return json_decode($cache_data);
+        }
+
+        $categories = Category::orderBy('name')->get();
+        Redis::set('categories', json_encode($categories));
         return $categories;
     }
 

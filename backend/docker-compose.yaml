@@ -11,3 +11,11 @@ services:
       - ./db-data:/var/lib/postgresql/data
     ports:
       - "${DB_PORT}:5432"
+  cache-database:
+    image: redis:7.4.2-alpine
+    env_file:
+      - .env
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - ./redis-data:/data
