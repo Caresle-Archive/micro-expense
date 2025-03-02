@@ -15,7 +15,7 @@ export default function Navbar() {
 			</div>
 			<div className="border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500">
 				<Link to="/expenses">
-					<Icons.Actions.Add />
+					<Icons.Navbar.Expenses />
 				</Link>
 			</div>
 		</div>

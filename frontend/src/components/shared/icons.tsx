@@ -4,6 +4,7 @@ import {
 	LuEllipsis,
 	LuFileDown,
 	LuPencil,
+	LuReceipt,
 	LuSearch,
 	LuTrash2,
 } from "react-icons/lu"
@@ -15,6 +16,9 @@ const Icons = {
 		Edit: LuPencil,
 		Delete: LuTrash2,
 		MenuHorizontal: LuEllipsis,
+	},
+	Navbar: {
+		Expenses: LuReceipt,
 	},
 	Misc: {
 		FileDownload: LuFileDown,
