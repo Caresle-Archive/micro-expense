@@ -1,6 +1,4 @@
 import {
-	Autocomplete,
-	AutocompleteItem,
 	Button,
 	Input,
 	Modal,
@@ -12,67 +10,12 @@ import {
 } from "@heroui/react"
 import { useExpenseStore } from "../../_states/expense.state"
 import Icons from "../../../../components/shared/icons"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { CategoryEntity } from "../../../../entities/category.entity"
-import CategoryService from "../../../../services/category.service"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { QueryKeys } from "../../../../constants/queryKeys"
-import { useMemo } from "react"
 import ExpenseService from "../../../../services/expenses.service"
 import { ExpenseEntity } from "../../../../entities/expense.entity"
-
-const CategorySelect = () => {
-	const { update, item } = useExpenseStore(state => state)
-
-	const QCategories = useQuery<CategoryEntity[]>({
-		queryKey: [QueryKeys.CATEGORIES],
-		queryFn: () => CategoryService.getCategories(),
-	})
-
-	const data = useMemo(() => QCategories?.data ?? [], [QCategories])
-
-	return (
-		<Autocomplete label={"Select a Category"}>
-			{data.map(category => (
-				<AutocompleteItem
-					key={category?.id}
-					startContent={<Icons.Actions.Add className="size-4" />}
-					onPress={() =>
-						update({ item: { ...item, category_id: category.id } })
-					}
-				>
-					{category?.name}
-				</AutocompleteItem>
-			))}
-		</Autocomplete>
-	)
-}
-
-const AmountInput = () => {
-	const { update, item } = useExpenseStore(state => state)
-
-	return (
-		<div className="flex items-center gap-2">
-			<Input
-				label="Amount"
-				type="number"
-				step={0.01}
-				className="w-3/4"
-				value={item?.amount?.toString() ?? "0"}
-				onChange={e => update({ item: { ...item, amount: +e.target.value } })}
-			/>
-			<Autocomplete label={"Select a Currency"} className="w-1/4">
-				{["USD", "MXN"].map(currency => (
-					<AutocompleteItem
-						key={currency}
-						onPress={() => update({ item: { ...item, currency } })}
-					>
-						{currency}
-					</AutocompleteItem>
-				))}
-			</Autocomplete>
-		</div>
-	)
-}
+import CategorySelect from "../category-select"
+import AmountInput from "../amount-input"
 
 const Form = () => {
 	const { update, item } = useExpenseStore(state => state)

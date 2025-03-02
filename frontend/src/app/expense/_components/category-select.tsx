@@ -1,0 +1,49 @@
+import { Autocomplete, AutocompleteItem } from "@heroui/react"
+import { Key, useEffect, useMemo, useState } from "react"
+import { QueryKeys } from "../../../constants/queryKeys"
+import { useQuery } from "@tanstack/react-query"
+import { CategoryEntity } from "../../../entities/category.entity"
+import CategoryService from "../../../services/category.service"
+import { useExpenseStore } from "../_states/expense.state"
+import Icons from "../../../components/shared/icons"
+
+export default function CategorySelect() {
+	const { update, item, show, isEdit } = useExpenseStore(state => state)
+	const [categoryCombobox, setCategoryCombobox] = useState<Key | null>(null)
+
+	const QCategories = useQuery<CategoryEntity[]>({
+		queryKey: [QueryKeys.CATEGORIES],
+		queryFn: () => CategoryService.getCategories(),
+	})
+
+	const data = useMemo(() => QCategories?.data ?? [], [QCategories])
+
+	useEffect(() => {
+		if (show && isEdit) {
+			const category = data.find(c => c.id === item?.category_id)
+			setCategoryCombobox(category?.id ?? null)
+		}
+	}, [show, isEdit, data, item?.category_id])
+
+	return (
+		<Autocomplete
+			label={"Select a Category"}
+			items={data}
+			itemID="id"
+			selectedKey={categoryCombobox?.toString()}
+			onSelectionChange={key => setCategoryCombobox(key)}
+		>
+			{category => (
+				<AutocompleteItem
+					key={category?.id}
+					startContent={<Icons.Actions.Add className="size-4" />}
+					onPress={() => {
+						update({ item: { ...item, category_id: category.id } })
+					}}
+				>
+					{category?.name}
+				</AutocompleteItem>
+			)}
+		</Autocomplete>
+	)
+}

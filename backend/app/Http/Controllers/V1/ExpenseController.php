@@ -12,7 +12,9 @@ class ExpenseController extends Controller
 {
     public function index(Request $request)
     {
-        $expenses = Expense::orderBy('created_at', 'desc')->limit(100)->get();
+        $expenses = Expense::orderByDesc('stamp')
+            ->orderBy('description')
+            ->limit(100)->get();
         return ExpenseResource::collection($expenses);
     }
 
@@ -34,7 +36,7 @@ class ExpenseController extends Controller
 
         $validated["id"] = $expense->id;
 
-        return new ExpenseResource($validated);
+        return response()->json(new ExpenseResource((object)$validated));
     }
 
     public function destroy(Expense $expense)

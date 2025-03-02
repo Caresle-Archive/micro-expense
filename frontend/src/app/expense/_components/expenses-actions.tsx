@@ -1,6 +1,7 @@
 import { Button, Input } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
+import { ExpenseEntity } from "../../../entities/expense.entity"
 
 const FilterActions = () => {
 	const { update } = useExpenseStore(state => state)
@@ -9,7 +10,9 @@ const FilterActions = () => {
 			<Button
 				color="primary"
 				startContent={<Icons.Actions.Add className="size-4" />}
-				onPress={() => update({ show: true, isEdit: false, item: {} })}
+				onPress={() =>
+					update({ show: true, isEdit: false, item: {} as ExpenseEntity })
+				}
 			>
 				Add
 			</Button>
