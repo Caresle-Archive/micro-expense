@@ -7,9 +7,29 @@ import {
 	ModalHeader,
 } from "@heroui/react"
 import { useExpenseDeleteStore } from "../../_states/expense-delete.state"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import ExpenseService from "../../../../services/expenses.service"
+import { ExpenseEntity } from "../../../../entities/expense.entity"
+import { QueryKeys } from "../../../../constants/queryKeys"
 
 export default function ExpenseDeleteModal() {
-	const { show, update } = useExpenseDeleteStore(state => state)
+	const { show, update, item } = useExpenseDeleteStore(state => state)
+	const queryClient = useQueryClient()
+
+	const mut = useMutation({
+		mutationFn: ExpenseService.deleteExpense,
+		onSuccess: () => {
+			update({ show: false, item: {} as ExpenseEntity })
+			queryClient.invalidateQueries({
+				queryKey: [QueryKeys.EXPENSES],
+			})
+		},
+	})
+
+	const onSubmit = () => {
+		mut.mutate(item.id)
+	}
+
 	return (
 		<Modal
 			isOpen={show}
@@ -23,7 +43,12 @@ export default function ExpenseDeleteModal() {
 					<Button variant="ghost" onPress={() => update({ show: false })}>
 						Cancel
 					</Button>
-					<Button variant="solid" color="primary">
+					<Button
+						variant="solid"
+						color="primary"
+						onPress={onSubmit}
+						disabled={mut.isPending}
+					>
 						Confirm
 					</Button>
 				</ModalFooter>
