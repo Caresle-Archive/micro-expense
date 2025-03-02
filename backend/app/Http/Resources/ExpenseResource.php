@@ -21,7 +21,8 @@ class ExpenseResource extends JsonResource
             'amount' => $this->amount,
             'currency' => $this->currency,
             'notes' => $this->notes,
-            'date' => $this->stamp
+            'date' => $this->stamp,
+            'category' => new CategoryResource((object)$this->category) ?? null
         ];
     }
 }

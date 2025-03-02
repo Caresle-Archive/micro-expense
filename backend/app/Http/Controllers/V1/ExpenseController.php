@@ -12,7 +12,8 @@ class ExpenseController extends Controller
 {
     public function index(Request $request)
     {
-        $expenses = Expense::orderByDesc('stamp')
+        $expenses = Expense::with('category')
+            ->orderByDesc('stamp')
             ->orderBy('description')
             ->limit(100)->get();
         return ExpenseResource::collection($expenses);
@@ -25,7 +26,8 @@ class ExpenseController extends Controller
         $validated['dollar_price'] = -1;
         $created = Expense::create($validated);
 
-        return response()->json(new ExpenseResource($created));
+        // return response()->json(new ExpenseResource((object)$created));
+        return response()->json("ok");
     }
 
     public function update(ExpenseRequest $request, Expense $expense)
@@ -36,12 +38,14 @@ class ExpenseController extends Controller
 
         $validated["id"] = $expense->id;
 
-        return response()->json(new ExpenseResource((object)$validated));
+        // return response()->json(new ExpenseResource((object)$validated));
+        return response()->json("ok");
     }
 
     public function destroy(Expense $expense)
     {
         $expense->delete();
-        return new ExpenseResource($expense);
+        // return new ExpenseResource($expense);
+        return response()->json("ok");
     }
 }

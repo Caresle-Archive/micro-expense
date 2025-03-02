@@ -17,4 +17,9 @@ class Expense extends Model
         'dollar_price',
         'stamp'
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }
