@@ -7,6 +7,7 @@ import { useState } from "react"
 const FilterActions = () => {
 	const { update } = useExpenseStore(state => state)
 	const [selected, setSelected] = useState(0)
+	const [selectedView, setSelectedView] = useState(0)
 
 	return (
 		<div className="flex items-center gap-2 w-full">
@@ -33,6 +34,22 @@ const FilterActions = () => {
 					onPress={() => setSelected(1)}
 				>
 					<Icons.Misc.Expand className="size-4" />
+				</Button>
+			</ButtonGroup>
+			<ButtonGroup variant="flat" color="primary">
+				<Button
+					variant={selectedView === 0 ? "solid" : "flat"}
+					onPress={() => setSelectedView(0)}
+					startContent={<Icons.Misc.Table className="size-4" />}
+				>
+					Expenses
+				</Button>
+				<Button
+					variant={selectedView === 1 ? "solid" : "flat"}
+					onPress={() => setSelectedView(1)}
+					startContent={<Icons.Misc.Expand className="size-4" />}
+				>
+					Reports
 				</Button>
 			</ButtonGroup>
 		</div>
