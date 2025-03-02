@@ -1,12 +1,15 @@
-import { Button, Input } from "@heroui/react"
+import { Button, ButtonGroup, Input } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
 import { ExpenseEntity } from "../../../entities/expense.entity"
+import { useState } from "react"
 
 const FilterActions = () => {
 	const { update } = useExpenseStore(state => state)
+	const [selected, setSelected] = useState(0)
+
 	return (
-		<div>
+		<div className="flex items-center gap-2 w-full">
 			<Button
 				color="primary"
 				startContent={<Icons.Actions.Add className="size-4" />}
@@ -16,6 +19,22 @@ const FilterActions = () => {
 			>
 				Add
 			</Button>
+			<ButtonGroup variant="flat" color="secondary">
+				<Button
+					isIconOnly
+					variant={selected === 0 ? "solid" : "flat"}
+					onPress={() => setSelected(0)}
+				>
+					<Icons.Misc.Table className="size-4" />
+				</Button>
+				<Button
+					isIconOnly
+					variant={selected === 1 ? "solid" : "flat"}
+					onPress={() => setSelected(1)}
+				>
+					<Icons.Misc.Expand className="size-4" />
+				</Button>
+			</ButtonGroup>
 		</div>
 	)
 }

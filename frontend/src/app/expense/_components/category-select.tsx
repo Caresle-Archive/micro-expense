@@ -25,6 +25,14 @@ export default function CategorySelect() {
 		}
 	}, [show, isEdit, data, item?.category_id])
 
+	const GetIcon = ({ category }: { category: CategoryEntity }) => {
+		if (!category?.icon) return <Icons.Actions.Add className="size-4" />
+
+		const IconSelected =
+			Icons.CategoryIcons[category?.icon as keyof typeof Icons.CategoryIcons]
+		return <IconSelected className="size-4" />
+	}
+
 	return (
 		<Autocomplete
 			label={"Select a Category"}
@@ -36,10 +44,11 @@ export default function CategorySelect() {
 			{category => (
 				<AutocompleteItem
 					key={category?.id}
-					startContent={<Icons.Actions.Add className="size-4" />}
 					onPress={() => {
 						update({ item: { ...item, category_id: category.id } })
 					}}
+					className="flex items-center gap-2"
+					startContent={<GetIcon category={category} />}
 				>
 					{category?.name}
 				</AutocompleteItem>
