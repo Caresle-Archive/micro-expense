@@ -12,6 +12,7 @@ import {
 	LuShoppingBag,
 	LuTable2,
 	LuTrash2,
+	LuDatabaseZap,
 } from "react-icons/lu"
 
 const Icons = {
@@ -29,6 +30,7 @@ const Icons = {
 		FileDownload: LuFileDown,
 		Table: LuTable2,
 		Expand: LuExpand,
+		NoData: LuDatabaseZap,
 	},
 	CategoryIcons: {
 		Food: LuCroissant,
