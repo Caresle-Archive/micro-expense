@@ -17,17 +17,31 @@ import { CategoryEntity } from "../../../../entities/category.entity"
 import { QueryKeys } from "../../../../constants/queryKeys"
 import { APP_CATEGORY_STYLES } from "../../../../constants/styles"
 import Icons from "../../../../components/shared/icons"
+import type { Selection } from "@heroui/react"
+import { useEffect, useState } from "react"
 
 const StyleSelector = () => {
-	const { update, item } = useCateogryStore(state => state)
+	const [combobox, setCombobox] = useState<Selection>(new Set([]))
+	const { update, item, show, isEdit } = useCateogryStore(state => state)
+
+	useEffect(() => {
+		if (show && isEdit) {
+			setCombobox(new Set([item.color]))
+		}
+	}, [show, isEdit])
+
 	return (
-		<Select label="Style">
+		<Select
+			label="Style"
+			selectedKeys={combobox}
+			onSelectionChange={e => {
+				setCombobox(e ?? null)
+				update({ item: { ...item, color: e?.currentKey as string } })
+			}}
+		>
 			{Object.keys(APP_CATEGORY_STYLES).map(key => {
 				return (
-					<SelectItem
-						key={key}
-						onPress={() => update({ item: { ...item, color: key } })}
-					>
+					<SelectItem textValue={key} key={key}>
 						{key}
 					</SelectItem>
 				)
@@ -37,7 +51,8 @@ const StyleSelector = () => {
 }
 
 const IconSelector = () => {
-	const { update, item } = useCateogryStore(state => state)
+	const [combobox, setCombobox] = useState<Selection>(new Set([]))
+	const { update, item, show, isEdit } = useCateogryStore(state => state)
 
 	const GetIcon = ({ icon }: { icon: string }) => {
 		if (!icon) return <Icons.Actions.Add className="size-4" />
@@ -47,15 +62,28 @@ const IconSelector = () => {
 		return <IconSelected className="size-4" />
 	}
 
+	useEffect(() => {
+		if (show && isEdit) {
+			setCombobox(new Set([item.icon]))
+		}
+	}, [show, isEdit])
+
 	return (
-		<Select label="Icon">
+		<Select
+			label="Icon"
+			selectedKeys={combobox}
+			onSelectionChange={e => {
+				setCombobox(e ?? null)
+				update({ item: { ...item, icon: e?.currentKey as string } })
+			}}
+		>
 			{Object.keys(Icons.CategoryIcons).map(key => {
 				return (
-					<SelectItem
-						key={key}
-						onPress={() => update({ item: { ...item, icon: key } })}
-					>
-						<GetIcon icon={key} />
+					<SelectItem key={key} textValue={key}>
+						<div className="flex items-center gap-2">
+							<GetIcon icon={key} />
+							{key}
+						</div>
 					</SelectItem>
 				)
 			})}
@@ -85,6 +113,7 @@ export default function CategoryModal() {
 
 		mut.mutate(item)
 	}
+
 	return (
 		<Modal
 			isOpen={show}

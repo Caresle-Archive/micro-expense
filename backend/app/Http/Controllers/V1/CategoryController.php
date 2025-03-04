@@ -27,7 +27,7 @@ class CategoryController extends Controller
         $validated = $request->validated();
 
         $created = Category::create($validated);
-
+        Redis::del('categories');
         return response()->json($created);
     }
 
@@ -37,12 +37,16 @@ class CategoryController extends Controller
         Category::where('id', $category->id)->update($validated);
 
         $validated['id'] = $category->id;
+        Redis::del('categories');
+
         return response()->json($validated);
     }
 
     public function destroy(Category $category)
     {
         $category->delete();
+        Redis::del('categories');
+
         return response()->json($category);
     }
 }
