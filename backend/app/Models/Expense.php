@@ -15,7 +15,8 @@ class Expense extends Model
         'currency',
         'notes',
         'dollar_price',
-        'stamp'
+        'stamp',
+        'file_path'
     ];
 
     public function category()

@@ -27,7 +27,8 @@ class ExpenseRequest extends FormRequest
             'amount' => 'required|numeric|min:0',
             'currency' => 'required|string|min:1|max:3',
             'notes' => 'nullable|string|min:1|max:255',
-            'stamp' => 'required|date'
+            'stamp' => 'required|date',
+            'file' => 'nullable|string|min:1'
         ];
     }
 }

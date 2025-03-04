@@ -7,6 +7,7 @@ use App\Http\Requests\ExpenseRequest;
 use App\Http\Resources\ExpenseResource;
 use App\Models\Expense;
 use Illuminate\Http\Request;
+use Storage;
 
 class ExpenseController extends Controller
 {
@@ -21,25 +22,52 @@ class ExpenseController extends Controller
 
     public function store(ExpenseRequest $request)
     {
-        $validated = $request->validated();
+        try {
+            $validated = $request->validated();
 
-        $validated['dollar_price'] = -1;
-        $created = Expense::create($validated);
+            if (isset($validated['file'])) {
+                $image_data = base64_decode($validated['file']);
+                $file_name = uniqid() . ".png";
+                $file_path = "upload/$file_name";
+                $validated['file_path'] = $file_name;
+                Storage::disk('public')->put($file_path, $image_data);
 
-        // return response()->json(new ExpenseResource((object)$created));
-        return response()->json("ok");
+            }
+
+            $validated['dollar_price'] = -1;
+
+            $created = Expense::create($validated);
+
+            // return response()->json(new ExpenseResource((object)$created));
+            return response()->json("ok");
+
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'upload failed'], 400);
+        }
     }
 
     public function update(ExpenseRequest $request, Expense $expense)
     {
-        $validated = $request->validated();
+        try {
+            $validated = $request->validated();
 
-        Expense::where('id', $expense->id)->update($validated);
+            if (isset($validated['file'])) {
+                $image_data = base64_decode($validated['file']);
+                $file_name = uniqid() . ".png";
+                $file_path = "upload/$file_name";
+                $validated['file_path'] = $file_name;
+                Storage::disk('public')->put($file_path, $image_data);
+            }
 
-        $validated["id"] = $expense->id;
+            Expense::where('id', $expense->id)->update($validated);
 
-        // return response()->json(new ExpenseResource((object)$validated));
-        return response()->json("ok");
+            $validated["id"] = $expense->id;
+
+            // return response()->json(new ExpenseResource((object)$validated));
+            return response()->json("ok");
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'upload failed'], 400);
+        }
     }
 
     public function destroy(Expense $expense)
