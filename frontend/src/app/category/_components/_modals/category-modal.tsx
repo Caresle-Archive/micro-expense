@@ -6,6 +6,8 @@ import {
 	ModalContent,
 	ModalFooter,
 	ModalHeader,
+	Select,
+	SelectItem,
 	Textarea,
 } from "@heroui/react"
 import { useCateogryStore } from "../../_states/category.state"
@@ -13,6 +15,53 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import CategoryService from "../../../../services/category.service"
 import { CategoryEntity } from "../../../../entities/category.entity"
 import { QueryKeys } from "../../../../constants/queryKeys"
+import { APP_CATEGORY_STYLES } from "../../../../constants/styles"
+import Icons from "../../../../components/shared/icons"
+
+const StyleSelector = () => {
+	const { update, item } = useCateogryStore(state => state)
+	return (
+		<Select label="Style">
+			{Object.keys(APP_CATEGORY_STYLES).map(key => {
+				return (
+					<SelectItem
+						key={key}
+						onPress={() => update({ item: { ...item, color: key } })}
+					>
+						{key}
+					</SelectItem>
+				)
+			})}
+		</Select>
+	)
+}
+
+const IconSelector = () => {
+	const { update, item } = useCateogryStore(state => state)
+
+	const GetIcon = ({ icon }: { icon: string }) => {
+		if (!icon) return <Icons.Actions.Add className="size-4" />
+
+		const IconSelected =
+			Icons.CategoryIcons[icon as keyof typeof Icons.CategoryIcons]
+		return <IconSelected className="size-4" />
+	}
+
+	return (
+		<Select label="Icon">
+			{Object.keys(Icons.CategoryIcons).map(key => {
+				return (
+					<SelectItem
+						key={key}
+						onPress={() => update({ item: { ...item, icon: key } })}
+					>
+						<GetIcon icon={key} />
+					</SelectItem>
+				)
+			})}
+		</Select>
+	)
+}
 
 export default function CategoryModal() {
 	const { show, update, item, isEdit } = useCateogryStore(state => state)
@@ -32,8 +81,6 @@ export default function CategoryModal() {
 	})
 
 	const onSubmit = () => {
-		item.icon = "Food"
-		item.color = "#FF0000"
 		if (!isEdit) item.id = 0
 
 		mut.mutate(item)
@@ -53,6 +100,10 @@ export default function CategoryModal() {
 						value={item?.name}
 						onChange={e => update({ item: { ...item, name: e.target.value } })}
 					/>
+					<div className="flex items-center gap-1">
+						<IconSelector />
+						<StyleSelector />
+					</div>
 					<Textarea
 						placeholder="Description"
 						label="Description"

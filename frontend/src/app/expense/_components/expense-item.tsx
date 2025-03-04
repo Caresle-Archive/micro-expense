@@ -76,7 +76,11 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 					expense.category?.color === APP_CATEGORY_STYLES.PINK &&
 						"bg-pink-400 border-pink-400 text-white font-semibold",
 					expense.category?.color === APP_CATEGORY_STYLES.SLATE &&
-						"bg-slate-400 border-slate-400 text-white font-semibold"
+						"bg-slate-400 border-slate-400 text-white font-semibold",
+					expense.category?.color === APP_CATEGORY_STYLES.INDIGO &&
+						"bg-indigo-400 border-indigo-400 text-white font-semibold",
+					expense.category?.color === APP_CATEGORY_STYLES.EMERALD &&
+						"bg-emerald-500 border-emerald-500 text-white font-semibold"
 				)}
 			>
 				<IconSelected className="size-4" />

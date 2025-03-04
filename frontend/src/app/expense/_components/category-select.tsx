@@ -39,14 +39,14 @@ export default function CategorySelect() {
 			items={data}
 			itemID="id"
 			selectedKey={categoryCombobox?.toString()}
-			onSelectionChange={key => setCategoryCombobox(key)}
+			onSelectionChange={e => {
+				setCategoryCombobox(e ?? null)
+				update({ item: { ...item, category_id: e as number } })
+			}}
 		>
 			{category => (
 				<AutocompleteItem
 					key={category?.id}
-					onPress={() => {
-						update({ item: { ...item, category_id: category.id } })
-					}}
 					className="flex items-center gap-2"
 					startContent={<GetIcon category={category} />}
 				>

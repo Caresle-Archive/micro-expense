@@ -30,15 +30,13 @@ export default function AmountInput() {
 				items={CURRENCIES}
 				itemID="id"
 				selectedKey={combobox?.toString()}
-				onSelectionChange={key => setCombobox(key)}
+				onSelectionChange={e => {
+					setCombobox(e ?? null)
+					update({ item: { ...item, currency: e as string } })
+				}}
 			>
 				{currency => (
-					<AutocompleteItem
-						key={currency?.id}
-						onPress={() => update({ item: { ...item, currency: currency.id } })}
-					>
-						{currency?.id}
-					</AutocompleteItem>
+					<AutocompleteItem key={currency?.id}>{currency?.id}</AutocompleteItem>
 				)}
 			</Autocomplete>
 		</div>
