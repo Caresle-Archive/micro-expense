@@ -7,7 +7,7 @@ export default class ExpenseService {
 	static async getExpenses() {
 		try {
 			const response = await axiosInstance.get(`${BASE_PATH}`)
-			return response.data?.data ?? []
+			return response.data ?? []
 		} catch (error) {
 			console.error(error)
 			return []

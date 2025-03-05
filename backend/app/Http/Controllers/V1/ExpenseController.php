@@ -6,18 +6,30 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ExpenseRequest;
 use App\Http\Resources\ExpenseResource;
 use App\Models\Expense;
+use App\Services\DBCacheService;
 use Illuminate\Http\Request;
 use Storage;
 
 class ExpenseController extends Controller
 {
+    static $cache_key = 'expenses';
+
+    public function __construct(protected DBCacheService $db_cache) {}
+
     public function index(Request $request)
     {
+        $has_key = $this->db_cache->get(self::$cache_key);
+
+        if (isset($has_key))
+            return response()->json(ExpenseResource::collection(json_decode($has_key)), 200, ['X-Cache' => 'Redis']);
+
         $expenses = Expense::with('category')
             ->orderByDesc('stamp')
             ->orderBy('description')
             ->limit(100)->get();
-        return ExpenseResource::collection($expenses);
+
+        $this->db_cache->set(self::$cache_key, json_encode($expenses));
+        return response()->json(ExpenseResource::collection($expenses));
     }
 
     public function store(ExpenseRequest $request)
@@ -38,6 +50,7 @@ class ExpenseController extends Controller
 
             $created = Expense::create($validated);
 
+            $this->db_cache->delete(self::$cache_key);
             // return response()->json(new ExpenseResource((object)$created));
             return response()->json("ok");
 
@@ -62,6 +75,7 @@ class ExpenseController extends Controller
             Expense::where('id', $expense->id)->update($validated);
 
             $validated["id"] = $expense->id;
+            $this->db_cache->delete(self::$cache_key);
 
             // return response()->json(new ExpenseResource((object)$validated));
             return response()->json("ok");
@@ -73,6 +87,7 @@ class ExpenseController extends Controller
     public function destroy(Expense $expense)
     {
         $expense->delete();
+        $this->db_cache->delete(self::$cache_key);
         // return new ExpenseResource($expense);
         return response()->json("ok");
     }
