@@ -1,14 +1,54 @@
 import {
+	Button,
+	Input,
 	Modal,
 	ModalBody,
 	ModalContent,
 	ModalFooter,
 	ModalHeader,
+	Textarea,
 } from "@heroui/react"
 import { useExpenseDetailsStore } from "../../_states/expense-details.state"
+import Icons from "../../../../components/shared/icons"
+import { useExpenseStore } from "../../_states/expense.state"
+import { useExpenseDeleteStore } from "../../_states/expense-delete.state"
+
+const DetailsHeader = () => {
+	const { item } = useExpenseDetailsStore(state => state)
+	const { update: updateEdit } = useExpenseStore(state => state)
+	const { update: updateDelete } = useExpenseDeleteStore(state => state)
+
+	return (
+		<ModalHeader>
+			<div className="flex items-center justify-between w-full">
+				<div>Details {item.description}</div>
+				<div className="flex items-center gap-2 mr-2">
+					<Button
+						variant="flat"
+						size="sm"
+						color="secondary"
+						onPress={() => updateEdit({ show: true, item, isEdit: true })}
+					>
+						<Icons.Actions.Edit className="size-4" />
+						Edit
+					</Button>
+					<Button
+						variant="flat"
+						size="sm"
+						color="danger"
+						onPress={() => updateDelete({ show: true, item })}
+					>
+						<Icons.Actions.Delete className="size-4" />
+						Delete
+					</Button>
+				</div>
+			</div>
+		</ModalHeader>
+	)
+}
 
 export default function ExpenseDetailsModal() {
-	const { show, update } = useExpenseDetailsStore(state => state)
+	const { show, update, item } = useExpenseDetailsStore(state => state)
 
 	return (
 		<Modal
@@ -17,16 +57,47 @@ export default function ExpenseDetailsModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Expense Details</ModalHeader>
-				<ModalBody>Details</ModalBody>
-				<ModalFooter>
-					{/* <Button variant="ghost" onPress={() => update({ show: false })}>
-						Cancel
-					</Button>
-					<Button variant="solid" color="primary">
-						Confirm
-					</Button> */}
-				</ModalFooter>
+				<DetailsHeader />
+				<ModalBody>
+					<Input
+						label="Category"
+						value={item.category?.name ?? ""}
+						disabled
+						onChange={() => {}}
+					/>
+
+					<Input
+						label="Date"
+						value={item.date ?? ""}
+						disabled
+						onChange={() => {}}
+						type="date"
+					/>
+
+					<div className="flex items-center gap-2">
+						<Input
+							label="Amount"
+							value={item.amount + ""}
+							disabled
+							onChange={() => {}}
+						/>
+						<Input
+							className="w-1/3"
+							label="Currency"
+							value={item.currency ?? ""}
+							disabled
+							onChange={() => {}}
+						/>
+					</div>
+
+					<Textarea
+						value={item.notes ?? ""}
+						disabled
+						onChange={() => {}}
+						label="Notes"
+					/>
+				</ModalBody>
+				<ModalFooter></ModalFooter>
 			</ModalContent>
 		</Modal>
 	)
