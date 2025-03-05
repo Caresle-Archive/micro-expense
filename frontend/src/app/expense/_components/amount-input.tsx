@@ -15,18 +15,18 @@ export default function AmountInput() {
 	}, [item?.currency, show, isEdit])
 
 	return (
-		<div className="flex items-center gap-2">
+		<div className="flex flex-col md:flex-row md:items-center gap-2">
 			<Input
 				label="Amount"
 				type="number"
 				step={0.01}
-				className="w-3/4"
+				className="md:w-3/4 w-full"
 				value={item?.amount?.toString() ?? "0"}
 				onChange={e => update({ item: { ...item, amount: +e.target.value } })}
 			/>
 			<Autocomplete
 				label={"Select a Currency"}
-				className="w-1/4"
+				className="md:w-1/4 w-full"
 				items={CURRENCIES}
 				itemID="id"
 				selectedKey={combobox?.toString()}

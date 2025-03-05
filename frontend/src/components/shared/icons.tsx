@@ -12,7 +12,9 @@ import {
 	LuShoppingBag,
 	LuTable2,
 	LuTrash2,
+	LuCircleCheck,
 	LuDatabaseZap,
+	LuFileImage,
 } from "react-icons/lu"
 
 const Icons = {
@@ -21,6 +23,7 @@ const Icons = {
 		Search: LuSearch,
 		Edit: LuPencil,
 		Delete: LuTrash2,
+		Check: LuCircleCheck,
 		MenuHorizontal: LuEllipsis,
 	},
 	Navbar: {
@@ -29,6 +32,7 @@ const Icons = {
 	Misc: {
 		FileDownload: LuFileDown,
 		Table: LuTable2,
+		Image: LuFileImage,
 		Expand: LuExpand,
 		NoData: LuDatabaseZap,
 	},

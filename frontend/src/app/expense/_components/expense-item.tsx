@@ -10,8 +10,10 @@ import {
 	DropdownItem,
 	DropdownMenu,
 	DropdownTrigger,
+	Tooltip,
 } from "@heroui/react"
 import { useExpenseDetailsStore } from "../_states/expense-details.state"
+import { useState } from "react"
 
 const ExpenseItemActions = ({ expense }: { expense: ExpenseEntity }) => {
 	const { update: updateEdit } = useExpenseStore(state => state)
@@ -49,6 +51,7 @@ const ExpenseItemActions = ({ expense }: { expense: ExpenseEntity }) => {
 }
 
 export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
+	const [selected, setSelected] = useState(false)
 	const { update } = useExpenseStore(state => state)
 	const { update: updateDetails } = useExpenseDetailsStore(state => state)
 
@@ -65,10 +68,21 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 				expense?.category?.icon as keyof typeof Icons.CategoryIcons
 			]
 
+		if (selected)
+			return (
+				<div
+					className="border rounded-lg p-2 w-fit flex items-center justify-center cursor-pointer bg-purple-500 text-white border-purple-500"
+					onClick={() => setSelected(!selected)}
+				>
+					<Icons.Actions.Check className="size-4" />
+				</div>
+			)
+
 		return (
 			<div
+				onClick={() => setSelected(!selected)}
 				className={twMerge(
-					"border rounded-lg p-2 w-fit flex items-center justify-center",
+					"border rounded-lg p-2 w-fit flex items-center justify-center cursor-pointer",
 					expense.category?.color === APP_CATEGORY_STYLES.EMERALD &&
 						"bg-emerald-400 border-emerald-400 text-white font-semibold",
 					expense.category?.color === APP_CATEGORY_STYLES.AMBER &&
@@ -100,6 +114,19 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 		)
 	}
 
+	const ImageFile = () => {
+		if (!expense.filePath) return <></>
+		return (
+			<div className="flex-1 flex justify-end items-end">
+				<Tooltip content="Image upload to expense" placement="bottom">
+					<div className="border-0 hover:broder rounded-lg p-2 hover:bg-white transition-all">
+						<Icons.Misc.Image className="size-6" />
+					</div>
+				</Tooltip>
+			</div>
+		)
+	}
+
 	return (
 		<div className="flex flex-col gap-1 bg-white rounded-lg transition-all ring-0 hover:ring-2 hover:ring-blue-500 group select-none p-1">
 			<div className="p-2 h-fit flex items-center gap-2">
@@ -116,7 +143,7 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 			</div>
 
 			<div
-				className="p-2 group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg border-t h-full"
+				className="p-2 group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg border-t h-full flex flex-col"
 				onClick={() => updateDetails({ show: true, item: expense })}
 			>
 				<div className="flex items-center justify-between">
@@ -128,6 +155,7 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 					</div>
 				</div>
 				<Notes />
+				<ImageFile />
 			</div>
 		</div>
 	)

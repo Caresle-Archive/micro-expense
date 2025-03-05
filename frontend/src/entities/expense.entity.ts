@@ -10,4 +10,5 @@ export interface ExpenseEntity {
 	notes: string
 	dollar_price: number
 	date: string
+	filePath?: string
 }

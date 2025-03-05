@@ -16,7 +16,7 @@ export default function ExpensesList() {
 
 	const ExpenseGrid = () => {
 		return (
-			<div className="gap-2 grid grid-cols-4 overflow-y-auto p-1">
+			<div className="gap-2 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 overflow-y-auto p-1">
 				{expenses.map((expense, i) => (
 					<ExpenseItem key={i} expense={expense} />
 				))}

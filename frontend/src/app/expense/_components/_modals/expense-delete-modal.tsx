@@ -45,7 +45,7 @@ export default function ExpenseDeleteModal() {
 					</Button>
 					<Button
 						variant="solid"
-						color="primary"
+						color="danger"
 						onPress={onSubmit}
 						disabled={mut.isPending}
 					>
