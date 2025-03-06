@@ -2,7 +2,8 @@ import { Button, ButtonGroup, Input } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
 import { ExpenseEntity } from "../../../entities/expense.entity"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useExpenses } from "../_hooks/expenses-provider"
 
 const ExpensesDisplayType = () => {
 	const [selected, setSelected] = useState(0)
@@ -71,9 +72,22 @@ const FilterActions = () => {
 }
 
 const SearchActions = () => {
+	const { setExpenses, originalExpenses } = useExpenses()
+	const [search, setSearch] = useState("")
+
+	useEffect(() => {
+		setExpenses(
+			originalExpenses.filter(expense =>
+				expense.description?.toLowerCase().includes(search.toLowerCase())
+			)
+		)
+	}, [search, originalExpenses])
+
 	return (
 		<div className="w-full md:w-1/3">
 			<Input
+				value={search}
+				onChange={e => setSearch(e.target.value)}
 				startContent={<Icons.Actions.Search className="size-4" />}
 				placeholder="Search"
 			/>

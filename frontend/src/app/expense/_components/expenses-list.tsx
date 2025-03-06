@@ -1,18 +1,9 @@
-import { ExpenseEntity } from "../../../entities/expense.entity"
-import { useQuery } from "@tanstack/react-query"
-import { QueryKeys } from "../../../constants/queryKeys"
-import ExpenseService from "../../../services/expenses.service"
-import { useMemo } from "react"
 import ExpenseItem from "./expense-item"
 import Icons from "../../../components/shared/icons"
+import { useExpenses } from "../_hooks/expenses-provider"
 
 export default function ExpensesList() {
-	const QExpenses = useQuery<ExpenseEntity[]>({
-		queryKey: [QueryKeys.EXPENSES],
-		queryFn: ExpenseService.getExpenses,
-	})
-
-	const expenses = useMemo(() => QExpenses?.data ?? [], [QExpenses])
+	const { expenses } = useExpenses()
 
 	const ExpenseGrid = () => {
 		return (

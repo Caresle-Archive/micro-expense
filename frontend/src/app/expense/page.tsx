@@ -4,6 +4,7 @@ import ExpenseDetailsModal from "./_components/_modals/expense-details-modal"
 import ExpenseModal from "./_components/_modals/expense-modal"
 import ExpensesActions from "./_components/expenses-actions"
 import ExpensesList from "./_components/expenses-list"
+import ExpensesProvider from "./_hooks/expenses-provider"
 
 const Header = () => {
 	return (
@@ -16,16 +17,18 @@ const Header = () => {
 export default function ExpensePage() {
 	return (
 		<MainLayout className="flex flex-col gap-2 overflow-y-auto">
-			{/* Modals */}
-			<ExpenseModal />
-			<ExpenseDetailsModal />
-			<ExpenseDeleteModal />
-			{/* Content */}
-			<Header />
-			<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto">
-				<ExpensesActions />
-				<ExpensesList />
-			</div>
+			<ExpensesProvider>
+				{/* Modals */}
+				<ExpenseModal />
+				<ExpenseDetailsModal />
+				<ExpenseDeleteModal />
+				{/* Content */}
+				<Header />
+				<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto">
+					<ExpensesActions />
+					<ExpensesList />
+				</div>
+			</ExpensesProvider>
 		</MainLayout>
 	)
 }
