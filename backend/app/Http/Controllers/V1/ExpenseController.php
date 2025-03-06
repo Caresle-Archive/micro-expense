@@ -40,7 +40,7 @@ class ExpenseController extends Controller
             if (isset($validated['file'])) {
                 $image_data = base64_decode($validated['file']);
                 $file_name = uniqid() . ".png";
-                $file_path = "upload/$file_name";
+                $file_path = $file_name;
                 $validated['file_path'] = $file_name;
                 Storage::disk('public')->put($file_path, $image_data);
 

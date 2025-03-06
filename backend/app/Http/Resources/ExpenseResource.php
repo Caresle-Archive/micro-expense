@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class ExpenseResource extends JsonResource
 {
@@ -23,7 +24,8 @@ class ExpenseResource extends JsonResource
             'notes' => $this->notes,
             'date' => $this->stamp,
             'category' => new CategoryResource((object)$this->category) ?? null,
-            'filePath' => $this->file_path
+            'filePath' => $this->file_path,
+            'fileUrl' => Storage::url($this->file_path)
         ];
     }
 }

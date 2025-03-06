@@ -89,6 +89,16 @@ export default function ExpenseDetailsModal() {
 							onChange={() => {}}
 						/>
 					</div>
+					{item?.filePath && (
+						<div className="w-full h-[50vh] flex items-center justify-center">
+							<object
+								className="rounded-lg h-full aspect-auto object-contain"
+								data={`http://localhost:8000${item.fileUrl}`}
+							>
+								IMAGE NOT FOUND
+							</object>
+						</div>
+					)}
 
 					<Textarea
 						value={item.notes ?? ""}
