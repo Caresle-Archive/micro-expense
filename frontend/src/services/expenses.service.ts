@@ -1,4 +1,5 @@
 import { ExpenseEntity } from "../entities/expense.entity"
+import { fileToBase64 } from "../helpers/convert"
 import { axiosInstance } from "../lib/axios"
 
 const BASE_PATH = "/v1/expenses"
@@ -16,7 +17,16 @@ export default class ExpenseService {
 
 	static async createExpense(data: ExpenseEntity) {
 		try {
-			await axiosInstance.post(`${BASE_PATH}`, { ...data, stamp: data.date })
+			const fileValue = data.meta?.file
+			let file = null
+			if (fileValue) {
+				file = await fileToBase64(fileValue)
+			}
+			await axiosInstance.post(`${BASE_PATH}`, {
+				...data,
+				stamp: data.date,
+				file,
+			})
 			return true
 		} catch (error) {
 			console.error(error)
@@ -26,9 +36,15 @@ export default class ExpenseService {
 
 	static async updateExpense(data: ExpenseEntity) {
 		try {
+			const fileValue = data.meta?.file
+			let file = null
+			if (fileValue) {
+				file = await fileToBase64(fileValue)
+			}
 			await axiosInstance.put(`${BASE_PATH}/${data.id}`, {
 				...data,
 				stamp: data.date,
+				file,
 			})
 			return true
 		} catch (error) {

@@ -12,4 +12,9 @@ export interface ExpenseEntity {
 	date: string
 	filePath?: string
 	fileUrl?: string
+	meta?: ExpenseMetaInfo
+}
+
+export interface ExpenseMetaInfo {
+	file: File
 }

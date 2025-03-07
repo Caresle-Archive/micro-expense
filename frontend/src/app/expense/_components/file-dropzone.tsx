@@ -1,0 +1,74 @@
+import { useDropzone } from "react-dropzone"
+import { useCallback } from "react"
+import Icons from "../../../components/shared/icons"
+import { twMerge } from "tailwind-merge"
+import { useExpenseStore } from "../_states/expense.state"
+
+export default function FileDropzone() {
+	const { item, update } = useExpenseStore(state => state)
+	const onDrop = useCallback(
+		(acceptedFiles: File[]) => {
+			console.log(acceptedFiles)
+			update({
+				item: {
+					...item,
+					meta: {
+						file: acceptedFiles[0],
+					},
+				},
+			})
+		},
+		[item, update]
+	)
+
+	const { getRootProps, getInputProps, isDragActive } = useDropzone({
+		onDrop,
+	})
+
+	const DropFilesHere = () => {
+		return (
+			<>
+				<Icons.Misc.FileDownload className="size-12" />
+
+				<p>Drop the files here ...</p>
+			</>
+		)
+	}
+
+	const DragNDropText = () => {
+		return (
+			<>
+				<Icons.Misc.FileDownload className="size-12" />
+				<p>Drag 'n' drop some files here, or click to select files</p>
+			</>
+		)
+	}
+
+	const FileDisplay = () => {
+		return (
+			<>
+				<Icons.Misc.FileDownload className="size-12" />
+				<p>File: {item?.meta?.file?.name}</p>
+			</>
+		)
+	}
+
+	return (
+		<div
+			{...getRootProps()}
+			className={twMerge(
+				"flex-1 bg-gray-100 rounded-lg border-2 border-slate-300 border-dashed text-slate-500 flex flex-col justify-center items-center select-none transition-all",
+				isDragActive && "bg-blue-50 border-blue-300"
+			)}
+		>
+			<input {...getInputProps()} />
+			{item?.meta?.file ? (
+				<FileDisplay />
+			) : isDragActive ? (
+				<DropFilesHere />
+			) : (
+				<DragNDropText />
+			)}
+		</div>
+	)
+}

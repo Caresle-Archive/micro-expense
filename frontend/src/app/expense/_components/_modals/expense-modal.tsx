@@ -9,13 +9,13 @@ import {
 	Textarea,
 } from "@heroui/react"
 import { useExpenseStore } from "../../_states/expense.state"
-import Icons from "../../../../components/shared/icons"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { QueryKeys } from "../../../../constants/queryKeys"
 import ExpenseService from "../../../../services/expenses.service"
 import { ExpenseEntity } from "../../../../entities/expense.entity"
 import CategorySelect from "../category-select"
 import AmountInput from "../amount-input"
+import FileDropzone from "../file-dropzone"
 
 const Form = () => {
 	const { update, item } = useExpenseStore(state => state)
@@ -36,14 +36,7 @@ const Form = () => {
 				onChange={e => update({ item: { ...item, date: e.target.value } })}
 			/>
 			<AmountInput />
-			<div
-				className="flex-1 bg-gray-100 rounded-lg border-2 border-slate-300 border-dashed text-slate-500 flex flex-col justify-center
-                items-center select-none
-            "
-			>
-				<Icons.Misc.FileDownload className="size-12" />
-				Drag and drop a file here
-			</div>
+			<FileDropzone />
 			<Textarea
 				label="Notes"
 				value={item?.notes ?? ""}
