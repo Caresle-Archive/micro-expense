@@ -12,4 +12,5 @@ Route::get('/', fn () => "Welcome to MICRO EXPENSE API");
 Route::prefix('v1')->group(function () {
     require __DIR__ . '/v1/category.php';
     require __DIR__ . '/v1/expenses.php';
+    require __DIR__ . '/v1/wallets.php';
 });
