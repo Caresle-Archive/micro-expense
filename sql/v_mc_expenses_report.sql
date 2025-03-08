@@ -1,0 +1,45 @@
+create view v_me_expenses_report as (
+	with expenses_raw as (
+		select * from expenses
+	), expenses_ds as (
+		select * from expenses_raw
+		where
+			date_part('month', stamp) = date_part('month', now())
+			and date_part('year', stamp) = date_part('year', now())
+	), general_totals as (
+		select
+			COUNT(id) total_expenses,
+			SUM(amount) total
+		from expenses_ds s
+	), category_breakdown as (
+		select
+			d.category_id,
+			c.name,
+			COUNT(d.category_id) total
+		from expenses_ds d
+		left join categories c on c.id = d.category_id
+		group by d.category_id, c.name
+	), recents_expenses as (
+		select
+			id,
+			description
+			category_id,
+			amount,
+			currency,
+			notes,
+			stamp,
+			file_path
+		from expenses_raw 
+		order by created_at desc
+		limit 15
+	), recent_expenses_json as (
+		select json_agg(row_to_json(recents_expenses)) recent_expenses from recents_expenses
+	), general_totals_json as (
+		select json_agg(row_to_json(general_totals)) general_totals from general_totals
+	), category_breakdown_json as (
+		select json_agg(row_to_json(category_breakdown)) category_breakdown from category_breakdown
+	)
+	select * from category_breakdown_json, general_totals_json, recent_expenses_json
+)
+
+select * from v_me_expenses_report
