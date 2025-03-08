@@ -19,6 +19,7 @@ import {
 	LuWallet,
 	LuWrench,
 	LuLogOut,
+	LuCalendarDays,
 } from "react-icons/lu"
 
 const Icons = {
@@ -36,6 +37,7 @@ const Icons = {
 		Home: LuHouse,
 	},
 	Misc: {
+		Calendar: LuCalendarDays,
 		FileDownload: LuFileDown,
 		Table: LuTable2,
 		Image: LuFileImage,
