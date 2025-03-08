@@ -6,6 +6,7 @@ import HomePage from "./app/page"
 import CategoryPage from "./app/category/page"
 import ExpensePage from "./app/expense/page"
 import Providers from "./providers/providers"
+import LoginPage from "./app/login/page"
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
 			<BrowserRouter>
 				<Routes>
 					<Route path="/" element={<HomePage />} />
+					<Route path="/login" element={<LoginPage />} />
 					<Route path="/categories" element={<CategoryPage />} />
 					<Route path="/expenses" element={<ExpensePage />} />
 				</Routes>

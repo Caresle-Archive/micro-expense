@@ -18,6 +18,7 @@ import {
 	LuHouse,
 	LuWallet,
 	LuWrench,
+	LuLogOut,
 } from "react-icons/lu"
 
 const Icons = {
@@ -27,6 +28,7 @@ const Icons = {
 		Edit: LuPencil,
 		Delete: LuTrash2,
 		Check: LuCircleCheck,
+		Logout: LuLogOut,
 		MenuHorizontal: LuEllipsis,
 	},
 	Navbar: {
