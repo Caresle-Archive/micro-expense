@@ -47,6 +47,13 @@ const ExpenseTab = () => {
 			>
 				Reports
 			</Button>
+			<Button
+				variant={selectedView === 2 ? "solid" : "flat"}
+				onPress={() => setSelectedView(2)}
+				startContent={<Icons.Misc.Wallet className="size-4" />}
+			>
+				Wallets
+			</Button>
 		</ButtonGroup>
 	)
 }

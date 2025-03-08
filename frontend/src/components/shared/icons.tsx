@@ -15,6 +15,9 @@ import {
 	LuCircleCheck,
 	LuDatabaseZap,
 	LuFileImage,
+	LuHouse,
+	LuWallet,
+	LuWrench,
 } from "react-icons/lu"
 
 const Icons = {
@@ -28,6 +31,7 @@ const Icons = {
 	},
 	Navbar: {
 		Expenses: LuReceipt,
+		Home: LuHouse,
 	},
 	Misc: {
 		FileDownload: LuFileDown,
@@ -35,6 +39,8 @@ const Icons = {
 		Image: LuFileImage,
 		Expand: LuExpand,
 		NoData: LuDatabaseZap,
+		Wallet: LuWallet,
+		Settings: LuWrench,
 	},
 	CategoryIcons: {
 		Food: LuCroissant,
