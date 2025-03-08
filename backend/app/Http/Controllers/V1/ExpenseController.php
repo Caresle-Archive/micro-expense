@@ -12,7 +12,7 @@ use Storage;
 
 class ExpenseController extends Controller
 {
-    static $cache_key = 'expenses';
+    protected static $cache_key = 'expenses';
 
     public function __construct(protected DBCacheService $db_cache) {}
 
