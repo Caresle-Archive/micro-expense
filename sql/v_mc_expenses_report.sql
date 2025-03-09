@@ -1,6 +1,12 @@
 create view v_me_expenses_report as (
 	with expenses_raw as (
-		select * from expenses
+		select
+			e.*,
+			c.color,
+			c."name" category_name,
+			c.icon
+		from expenses e
+		left join categories c on e.category_id = c.id
 	), expenses_ds as (
 		select * from expenses_raw
 		where
@@ -21,14 +27,7 @@ create view v_me_expenses_report as (
 		group by d.category_id, c.name
 	), recents_expenses as (
 		select
-			id,
-			description
-			category_id,
-			amount,
-			currency,
-			notes,
-			stamp,
-			file_path
+			*
 		from expenses_raw 
 		order by created_at desc
 		limit 15
