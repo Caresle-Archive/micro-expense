@@ -38,10 +38,12 @@ export default function CategoriesTable() {
 
 					const IconSelected =
 						Icons.CategoryIcons[item?.icon as keyof Icons.CategoryIcons]
+
 					return IconSelected?.({
 						className,
 					})
 				}
+
 				return (
 					<TableCell className="flex items-center">
 						<IconRow />
