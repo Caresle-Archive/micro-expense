@@ -2,8 +2,8 @@ import MainLayout from "../../components/layouts/main-layout"
 import ExpenseDeleteModal from "./_components/_modals/expense-delete-modal"
 import ExpenseDetailsModal from "./_components/_modals/expense-details-modal"
 import ExpenseModal from "./_components/_modals/expense-modal"
+import ExpenseViewHandler from "./_components/expense-view-handler"
 import ExpensesActions from "./_components/expenses-actions"
-import ExpensesList from "./_components/expenses-list"
 import ExpensesProvider from "./_hooks/expenses-provider"
 
 const Header = () => {
@@ -26,7 +26,7 @@ export default function ExpensePage() {
 				<Header />
 				<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto">
 					<ExpensesActions />
-					<ExpensesList />
+					<ExpenseViewHandler />
 				</div>
 			</ExpensesProvider>
 		</MainLayout>
