@@ -14,4 +14,5 @@ Route::prefix('v1')->group(function () {
     require __DIR__ . '/v1/expenses.php';
     require __DIR__ . '/v1/wallets.php';
     require __DIR__ . '/v1/home.php';
+    require __DIR__ . '/v1/reports.php';
 });
