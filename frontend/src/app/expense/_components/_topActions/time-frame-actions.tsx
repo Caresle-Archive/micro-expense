@@ -1,5 +1,5 @@
-import { useState } from "react"
 import {
+	ExpensesTimeFrameTypes,
 	ExpenseView,
 	useExpenseViewStore,
 } from "../../_states/expense-view.state"
@@ -7,30 +7,31 @@ import { Button, ButtonGroup } from "@heroui/react"
 import Icons from "../../../../components/shared/icons"
 
 export default function TimeFrameActions() {
-	const { view } = useExpenseViewStore(state => state)
-	const [selectedView, setSelectedView] = useState(0)
+	const { view, timeFrame, update } = useExpenseViewStore(state => state)
 
 	if (view !== ExpenseView.Expenses) return <></>
 
 	return (
 		<ButtonGroup variant="flat" className="hidden md:block">
 			<Button
-				variant={selectedView === 0 ? "solid" : "flat"}
-				onPress={() => setSelectedView(0)}
+				variant={timeFrame === ExpensesTimeFrameTypes.Month ? "solid" : "flat"}
+				onPress={() => update({ timeFrame: ExpensesTimeFrameTypes.Month })}
 				startContent={<Icons.Misc.Calendar className="size-4" />}
 			>
 				Month
 			</Button>
 			<Button
-				variant={selectedView === 1 ? "solid" : "flat"}
-				onPress={() => setSelectedView(1)}
+				variant={
+					timeFrame === ExpensesTimeFrameTypes.Quarter ? "solid" : "flat"
+				}
+				onPress={() => update({ timeFrame: ExpensesTimeFrameTypes.Quarter })}
 				startContent={<Icons.Misc.Calendar className="size-4" />}
 			>
 				Quarter
 			</Button>
 			<Button
-				variant={selectedView === 2 ? "solid" : "flat"}
-				onPress={() => setSelectedView(2)}
+				variant={timeFrame === ExpensesTimeFrameTypes.Year ? "solid" : "flat"}
+				onPress={() => update({ timeFrame: ExpensesTimeFrameTypes.Year })}
 				startContent={<Icons.Misc.Calendar className="size-4" />}
 			>
 				Year

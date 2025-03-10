@@ -6,6 +6,7 @@ import {
 	ExpensesDisplayTypes,
 	useExpenseViewStore,
 } from "../_states/expense-view.state"
+import ExpenseTable from "./_expenses_views/expense-table"
 
 export default function ExpensesList() {
 	const { expenses } = useExpenses()
@@ -19,10 +20,6 @@ export default function ExpensesList() {
 				))}
 			</div>
 		)
-	}
-
-	const ExpenseTable = () => {
-		return <div>Expense table</div>
 	}
 
 	return (
