@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@heroui/react"
+import { Button } from "@heroui/react"
 import Icons from "../../components/shared/icons"
 import { useQuery } from "@tanstack/react-query"
 import { QueryKeys } from "../../constants/queryKeys"
@@ -6,38 +6,7 @@ import WalletService from "../../services/wallet.service"
 import { useMemo } from "react"
 import { WalletEntity } from "../../entities/wallet.entity"
 import { useWalletStore } from "../_state/wallet.state"
-import { useWalletPreferencesStore } from "../_state/wallet-preferences.state"
-
-const Wallet = ({ wallet }: { wallet: WalletEntity }) => {
-	const { update } = useWalletPreferencesStore(state => state)
-	return (
-		<div className="bg-white rounded-lg p-2 h-[15vh] flex flex-col gap-2 transition-all duration-300 ring-0 hover:ring-2">
-			<div className="flex items-center justify-between w-full">
-				<Icons.Misc.Wallet className="size-6" />
-				<Tooltip
-					content="Preferences"
-					delay={100}
-					placement="bottom"
-					color="primary"
-				>
-					<Button
-						color="primary"
-						isIconOnly
-						variant="flat"
-						size="sm"
-						onPress={() => update({ item: wallet, show: true })}
-					>
-						<Icons.Misc.Settings className="size-5" />
-					</Button>
-				</Tooltip>
-			</div>
-			<h1>{wallet.name}</h1>
-			<div>
-				<p>Balance: 1000 USD</p>
-			</div>
-		</div>
-	)
-}
+import Wallet from "../../components/shared/wallet/wallet"
 
 export default function WalletSlider() {
 	const QWallet = useQuery<WalletEntity[]>({

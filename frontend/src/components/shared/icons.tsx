@@ -20,6 +20,7 @@ import {
 	LuWrench,
 	LuLogOut,
 	LuCalendarDays,
+	LuCreditCard,
 } from "react-icons/lu"
 
 const Icons = {
@@ -38,6 +39,7 @@ const Icons = {
 	},
 	Misc: {
 		Calendar: LuCalendarDays,
+		Card: LuCreditCard,
 		FileDownload: LuFileDown,
 		Table: LuTable2,
 		Image: LuFileImage,
