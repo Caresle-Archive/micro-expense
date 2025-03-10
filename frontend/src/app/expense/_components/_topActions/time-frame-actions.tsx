@@ -3,13 +3,11 @@ import {
 	ExpenseView,
 	useExpenseViewStore,
 } from "../../_states/expense-view.state"
-import { Button, ButtonGroup } from "@heroui/react"
+import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react"
 import Icons from "../../../../components/shared/icons"
 
-export default function TimeFrameActions() {
-	const { view, timeFrame, update } = useExpenseViewStore(state => state)
-
-	if (view !== ExpenseView.Expenses) return <></>
+const TimeFrameOptions = () => {
+	const { timeFrame, update } = useExpenseViewStore(state => state)
 
 	return (
 		<ButtonGroup variant="flat" className="hidden md:block">
@@ -37,5 +35,86 @@ export default function TimeFrameActions() {
 				Year
 			</Button>
 		</ButtonGroup>
+	)
+}
+
+const FilterByQuarter = () => {
+	return (
+		<div className="w-1/6">
+			<Select aria-label="Quarter" placeholder="Quarter">
+				<SelectItem textValue="Q1" key="1" className="dark:text-foreground-500">
+					Q1
+				</SelectItem>
+				<SelectItem textValue="Q2" key="2" className="dark:text-foreground-500">
+					Q2
+				</SelectItem>
+				<SelectItem textValue="Q3" key="3" className="dark:text-foreground-500">
+					Q3
+				</SelectItem>
+				<SelectItem textValue="Q4" key="4" className="dark:text-foreground-500">
+					Q4
+				</SelectItem>
+			</Select>
+		</div>
+	)
+}
+
+const FilterByYear = () => {
+	return (
+		<div className="w-1/6">
+			<Select aria-label="Year" placeholder="Year">
+				<SelectItem
+					textValue="2025"
+					key="1"
+					className="dark:text-foreground-500"
+				>
+					2025
+				</SelectItem>
+				<SelectItem
+					textValue="2024"
+					key="2"
+					className="dark:text-foreground-500"
+				>
+					2024
+				</SelectItem>
+				<SelectItem
+					textValue="2023"
+					key="3"
+					className="dark:text-foreground-500"
+				>
+					2023
+				</SelectItem>
+				<SelectItem
+					textValue="2022"
+					key="4"
+					className="dark:text-foreground-500"
+				>
+					2022
+				</SelectItem>
+			</Select>
+		</div>
+	)
+}
+
+const FiltersByTimeFrame = () => {
+	const { timeFrame } = useExpenseViewStore(state => state)
+
+	if (timeFrame === ExpensesTimeFrameTypes.Month) return <></>
+	if (timeFrame === ExpensesTimeFrameTypes.Quarter) return <FilterByQuarter />
+	if (timeFrame === ExpensesTimeFrameTypes.Year) return <FilterByYear />
+
+	return <></>
+}
+
+export default function TimeFrameActions() {
+	const { view } = useExpenseViewStore(state => state)
+
+	if (view !== ExpenseView.Expenses) return <></>
+
+	return (
+		<>
+			<TimeFrameOptions />
+			<FiltersByTimeFrame />
+		</>
 	)
 }

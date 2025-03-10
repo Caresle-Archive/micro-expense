@@ -67,19 +67,19 @@ export default function ExpenseTable() {
 							className={twMerge(
 								"border rounded-lg p-2 w-fit flex items-center justify-center cursor-pointer gap-2",
 								item.category?.color === APP_CATEGORY_STYLES.EMERALD &&
-									"bg-emerald-100 border-emerald-400 text-emerald-500 font-semibold",
+									"bg-emerald-100 border-emerald-400 text-emerald-500 font-semibold dark:bg-emerald-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.AMBER &&
-									"bg-amber-100 border-amber-400 text-amber-500 font-semibold",
+									"bg-amber-100 border-amber-400 text-amber-500 font-semibold dark:bg-amber-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.PINK &&
-									"bg-pink-100 border-pink-400 text-pink-500 font-semibold",
+									"bg-pink-100 border-pink-400 text-pink-500 font-semibold dark:bg-pink-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.SLATE &&
-									"bg-slate-100 border-slate-400 text-slate-500 font-semibold",
+									"bg-slate-100 border-slate-400 text-slate-500 font-semibold dark:bg-slate-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.INDIGO &&
-									"bg-indigo-100 border-indigo-400 text-indigo-500 font-semibold",
+									"bg-indigo-100 border-indigo-400 text-indigo-500 font-semibold dark:bg-indigo-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.EMERALD &&
-									"bg-emerald-100 border-emerald-500 text-emerald-500 font-semibold",
+									"bg-emerald-100 border-emerald-500 text-emerald-500 font-semibold dark:bg-emerald-500/10",
 								item.category?.color === APP_CATEGORY_STYLES.TEAL &&
-									"bg-teal-100 border-teal-500 text-teal-500 font-semibold"
+									"bg-teal-100 border-teal-500 text-teal-500 font-semibold dark:bg-teal-500/10"
 							)}
 						>
 							<IconSelected />
