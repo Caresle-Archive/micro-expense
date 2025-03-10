@@ -10,10 +10,13 @@ import ExpensesDisplayType from "./_topActions/expenses-display-type"
 import { ExpenseView, useExpenseViewStore } from "../_states/expense-view.state"
 import { useWalletStore } from "../../_state/wallet.state"
 import { WalletEntity } from "../../../entities/wallet.entity"
+import { useReportStore } from "../_states/report.state"
+import { ReportEntity } from "../../../entities/report.entity"
 
 const FilterActions = () => {
 	const { update } = useExpenseStore(state => state)
 	const { update: updateWallet } = useWalletStore(state => state)
+	const { update: updateReport } = useReportStore(state => state)
 	const { view } = useExpenseViewStore(state => state)
 
 	const onAdd = () => {
@@ -23,6 +26,10 @@ const FilterActions = () => {
 
 		if (view === ExpenseView.Wallets) {
 			updateWallet({ show: true, isEdit: false, item: {} as WalletEntity })
+		}
+
+		if (view === ExpenseView.Reports) {
+			updateReport({ show: true, isEdit: false, item: {} as ReportEntity })
 		}
 	}
 
