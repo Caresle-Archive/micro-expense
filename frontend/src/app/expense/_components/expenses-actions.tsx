@@ -1,109 +1,42 @@
-import { Button, ButtonGroup, Input } from "@heroui/react"
+import { Button, Input } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
 import { ExpenseEntity } from "../../../entities/expense.entity"
 import { useEffect, useState } from "react"
 import { useExpenses } from "../_hooks/expenses-provider"
-
-const ExpensesDisplayType = () => {
-	const [selected, setSelected] = useState(0)
-
-	return (
-		<ButtonGroup variant="flat" color="secondary" className="hidden md:block">
-			<Button
-				isIconOnly
-				variant={selected === 0 ? "solid" : "flat"}
-				onPress={() => setSelected(0)}
-			>
-				<Icons.Misc.Table className="size-4" />
-			</Button>
-			<Button
-				isIconOnly
-				variant={selected === 1 ? "solid" : "flat"}
-				onPress={() => setSelected(1)}
-			>
-				<Icons.Misc.Expand className="size-4" />
-			</Button>
-		</ButtonGroup>
-	)
-}
-
-const ExpenseTab = () => {
-	const [selectedView, setSelectedView] = useState(0)
-
-	return (
-		<ButtonGroup variant="flat" color="primary" className="hidden md:block">
-			<Button
-				variant={selectedView === 0 ? "solid" : "flat"}
-				onPress={() => setSelectedView(0)}
-				startContent={<Icons.Misc.Table className="size-4" />}
-			>
-				Expenses
-			</Button>
-			<Button
-				variant={selectedView === 1 ? "solid" : "flat"}
-				onPress={() => setSelectedView(1)}
-				startContent={<Icons.Misc.Expand className="size-4" />}
-			>
-				Reports
-			</Button>
-			<Button
-				variant={selectedView === 2 ? "solid" : "flat"}
-				onPress={() => setSelectedView(2)}
-				startContent={<Icons.Misc.Wallet className="size-4" />}
-			>
-				Wallets
-			</Button>
-		</ButtonGroup>
-	)
-}
-
-const TimeFrameActions = () => {
-	const [selectedView, setSelectedView] = useState(0)
-
-	return (
-		<ButtonGroup variant="flat" className="hidden md:block">
-			<Button
-				variant={selectedView === 0 ? "solid" : "flat"}
-				onPress={() => setSelectedView(0)}
-				startContent={<Icons.Misc.Calendar className="size-4" />}
-			>
-				Month
-			</Button>
-			<Button
-				variant={selectedView === 1 ? "solid" : "flat"}
-				onPress={() => setSelectedView(1)}
-				startContent={<Icons.Misc.Calendar className="size-4" />}
-			>
-				Quarter
-			</Button>
-			<Button
-				variant={selectedView === 2 ? "solid" : "flat"}
-				onPress={() => setSelectedView(2)}
-				startContent={<Icons.Misc.Calendar className="size-4" />}
-			>
-				Year
-			</Button>
-		</ButtonGroup>
-	)
-}
+import ExpenseTab from "./_topActions/expense-tab"
+import TimeFrameActions from "./_topActions/time-frame-actions"
+import ExpensesDisplayType from "./_topActions/expenses-display-type"
+import { ExpenseView, useExpenseViewStore } from "../_states/expense-view.state"
+import { useWalletStore } from "../../_state/wallet.state"
+import { WalletEntity } from "../../../entities/wallet.entity"
 
 const FilterActions = () => {
 	const { update } = useExpenseStore(state => state)
+	const { update: updateWallet } = useWalletStore(state => state)
+	const { view } = useExpenseViewStore(state => state)
+
+	const onAdd = () => {
+		if (view === ExpenseView.Expenses) {
+			update({ show: true, isEdit: false, item: {} as ExpenseEntity })
+		}
+
+		if (view === ExpenseView.Wallets) {
+			updateWallet({ show: true, isEdit: false, item: {} as WalletEntity })
+		}
+	}
 
 	return (
 		<div className="flex items-center gap-2 w-full">
 			<Button
 				color="primary"
 				startContent={<Icons.Actions.Add className="size-4" />}
-				onPress={() =>
-					update({ show: true, isEdit: false, item: {} as ExpenseEntity })
-				}
+				onPress={onAdd}
 			>
 				Add
 			</Button>
-			<ExpensesDisplayType />
 			<ExpenseTab />
+			<ExpensesDisplayType />
 			<TimeFrameActions />
 		</div>
 	)
@@ -119,7 +52,7 @@ const SearchActions = () => {
 				expense.description?.toLowerCase().includes(search.toLowerCase())
 			)
 		)
-	}, [search, originalExpenses])
+	}, [search, originalExpenses, setExpenses])
 
 	return (
 		<div className="w-full md:w-1/3">
