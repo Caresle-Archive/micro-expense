@@ -3,7 +3,6 @@ import ContainerExpensesView from "../../../components/shared/container-expenses
 import { ReportEntity } from "../../../entities/report.entity"
 import {
 	Button,
-	Checkbox,
 	Table,
 	TableBody,
 	TableCell,
@@ -27,13 +26,6 @@ export default function ReportTable() {
 	const data = useMemo(() => QReports?.data ?? [], [QReports])
 
 	const renderCell = useCallback((item: ReportEntity, columnKey: React.Key) => {
-		if (columnKey === "id") {
-			return (
-				<TableCell>
-					<Checkbox />
-				</TableCell>
-			)
-		}
 		if (columnKey === "actions") {
 			return (
 				<TableCell className="flex items-center gap-2 w-fit">
@@ -78,14 +70,13 @@ export default function ReportTable() {
 		<ContainerExpensesView>
 			<ReportModal />
 			<Table
+				color="primary"
 				removeWrapper
 				aria-label="Categories table"
 				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white"
+				selectionMode="multiple"
 			>
 				<TableHeader>
-					<TableColumn key={"id"}>
-						<Checkbox />
-					</TableColumn>
 					<TableColumn key={"name"}>Name</TableColumn>
 					<TableColumn key={"description"}>Description</TableColumn>
 					<TableColumn key={"actions"}>Actions</TableColumn>
@@ -97,7 +88,7 @@ export default function ReportTable() {
 							No reports found
 						</div>
 					}
-					className="flex-1 bg-emerald-300 overflow-y-auto flex flex-col"
+					className="flex-1  overflow-y-auto flex flex-col w-full"
 				>
 					{e => (
 						<TableRow key={e?.id}>
