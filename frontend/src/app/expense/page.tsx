@@ -8,7 +8,7 @@ import ExpensesProvider from "./_hooks/expenses-provider"
 
 const Header = () => {
 	return (
-		<div className="bg-white rounded-lg shadow p-2">
+		<div className="bg-white rounded-lg shadow p-2 dark:bg-foreground-50">
 			<h1 className="text-lg font-semibold">Expenses</h1>
 		</div>
 	)
@@ -24,7 +24,7 @@ export default function ExpensePage() {
 				<ExpenseDeleteModal />
 				{/* Content */}
 				<Header />
-				<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto">
+				<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto dark:bg-foreground-50">
 					<ExpensesActions />
 					<ExpenseViewHandler />
 				</div>

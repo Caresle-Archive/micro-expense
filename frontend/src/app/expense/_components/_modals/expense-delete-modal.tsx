@@ -37,8 +37,8 @@ export default function ExpenseDeleteModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Expense Delete</ModalHeader>
-				<ModalBody>Delete Expense</ModalBody>
+				<ModalHeader className="dark:text-foreground-500">Expense Delete</ModalHeader>
+				<ModalBody className="dark:text-foreground-500">Delete Expense</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
 						Cancel

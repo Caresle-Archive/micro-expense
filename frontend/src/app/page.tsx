@@ -15,7 +15,7 @@ import RecentTransactions from "./_components/recent-transactions"
 
 const Header = () => {
 	return (
-		<div className="bg-white rounded-lg shadow p-2">
+		<div className="bg-white rounded-lg shadow p-2 dark:bg-foreground-50">
 			<h1 className="text-lg font-semibold">Micro Expenses</h1>
 		</div>
 	)

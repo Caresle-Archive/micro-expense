@@ -21,7 +21,9 @@ const DetailsHeader = () => {
 	return (
 		<ModalHeader>
 			<div className="flex items-center justify-between w-full">
-				<div>Details {item.description}</div>
+				<div className="dark:text-foreground-200">
+					Details {item.description}
+				</div>
 				<div className="flex items-center gap-2 mr-2">
 					<Button
 						variant="flat"
@@ -92,7 +94,7 @@ export default function ExpenseDetailsModal() {
 					{item?.filePath && (
 						<div className="w-full h-[50vh] flex items-center justify-center">
 							<object
-								className="rounded-lg h-full aspect-auto object-contain"
+								className="rounded-lg h-full aspect-auto object-contain dark:text-foreground-200"
 								data={`http://localhost:8000${item.fileUrl}`}
 							>
 								IMAGE NOT FOUND

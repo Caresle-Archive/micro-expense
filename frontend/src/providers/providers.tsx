@@ -8,7 +8,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 		<div>
 			<HeroProvider>
 				<Toaster richColors position="top-right" closeButton />
-
 				<TanstackProvider>{children}</TanstackProvider>
 			</HeroProvider>
 		</div>

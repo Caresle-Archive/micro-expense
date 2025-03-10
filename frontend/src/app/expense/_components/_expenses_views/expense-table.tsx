@@ -98,9 +98,8 @@ export default function ExpenseTable() {
 		<div>
 			<Table
 				color="secondary"
-				removeWrapper
 				aria-label="Categories table"
-				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white"
+				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1"
 				selectionMode="multiple"
 			>
 				<TableHeader>

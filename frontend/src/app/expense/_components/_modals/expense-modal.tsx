@@ -81,7 +81,9 @@ export default function ExpenseModal() {
 			className="max-w-[700px] min-h-[70vh]"
 		>
 			<ModalContent>
-				<ModalHeader>{isEdit ? "Update Expense" : "Add Expense"}</ModalHeader>
+				<ModalHeader className="dark:text-foreground-500">
+					{isEdit ? "Update Expense" : "Add Expense"}
+				</ModalHeader>
 				<ModalBody className="flex-1 flex flex-col">
 					<Form />
 				</ModalBody>

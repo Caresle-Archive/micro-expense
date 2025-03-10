@@ -43,7 +43,7 @@ export default function WalletModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Wallet</ModalHeader>
+				<ModalHeader className="dark:text-foreground-500">Wallet</ModalHeader>
 				<ModalBody>
 					<Input
 						placeholder="Name"

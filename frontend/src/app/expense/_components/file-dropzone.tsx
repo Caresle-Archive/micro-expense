@@ -57,8 +57,11 @@ export default function FileDropzone() {
 		<div
 			{...getRootProps()}
 			className={twMerge(
-				"flex-1 bg-gray-100 rounded-lg border-2 border-slate-300 border-dashed text-slate-500 flex flex-col justify-center items-center select-none transition-all",
-				isDragActive && "bg-blue-50 border-blue-300"
+				`flex-1 bg-gray-100 rounded-lg border-2 border-slate-300 border-dashed text-slate-500 flex flex-col justify-center items-center select-none transition-all
+					dark:bg-foreground-100 dark:border-foreground-200 dark:text-foreground-500
+				`,
+				isDragActive &&
+					"bg-blue-50 border-blue-300 dark:border-blue-500 dark:bg-blue-500/10"
 			)}
 		>
 			<input {...getInputProps()} />

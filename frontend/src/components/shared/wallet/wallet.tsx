@@ -6,7 +6,11 @@ import Icons from "../icons"
 export default function Wallet({ wallet }: { wallet: WalletEntity }) {
 	const { update } = useWalletPreferencesStore(state => state)
 	return (
-		<div className="bg-white rounded-lg p-2 h-[15vh] flex flex-col gap-2 transition-all duration-300 ring-0 hover:ring-2">
+		<div
+			className="bg-white rounded-lg p-2 h-[15vh] flex flex-col gap-2 transition-all duration-300 ring-0 hover:ring-2
+			dark:bg-foreground-50
+		"
+		>
 			<div className="flex items-center justify-between w-full">
 				<Icons.Misc.Wallet className="size-6" />
 				<Tooltip

@@ -97,7 +97,6 @@ export default function CategoriesTable() {
 	return (
 		<div className="flex-1 flex flex-col overflow-y-auto p-4">
 			<Table
-				removeWrapper
 				aria-label="Categories table"
 				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1"
 			>

@@ -38,7 +38,9 @@ export default function WalletPreferencesModal() {
 			size="4xl"
 		>
 			<ModalContent>
-				<ModalHeader>Wallet preferences</ModalHeader>
+				<ModalHeader className="dark:text-foreground-500">
+					Wallet preferences
+				</ModalHeader>
 				<ModalBody>
 					<Input
 						placeholder="Name"

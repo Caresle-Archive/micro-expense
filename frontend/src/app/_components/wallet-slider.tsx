@@ -17,7 +17,7 @@ export default function WalletSlider() {
 	const wallets = useMemo(() => QWallet?.data ?? [], [QWallet?.data])
 	const { update } = useWalletStore(state => state)
 	return (
-		<section className="bg-white rounded-lg shadow p-2">
+		<section className="bg-white rounded-lg shadow p-2 dark:bg-foreground-50">
 			<div className="w-full flex justify-between items-center p-1">
 				<strong>My Wallets</strong>
 				<Button
@@ -31,7 +31,7 @@ export default function WalletSlider() {
 					Add Wallet
 				</Button>
 			</div>
-			<div className="bg-slate-200 rounded-lg p-2 shadow-inner grid grid-cols-3 gap-2">
+			<div className="bg-slate-200 rounded-lg p-2 shadow-inner grid grid-cols-3 gap-2 dark:bg-foreground-100">
 				{wallets?.length === 0 && <div className="col-span-3">No Wallets</div>}
 				{wallets?.length > 0 &&
 					wallets.map(wallet => <Wallet key={wallet.id} wallet={wallet} />)}

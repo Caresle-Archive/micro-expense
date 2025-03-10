@@ -118,8 +118,12 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 		if (!expense.filePath) return <></>
 		return (
 			<div className="flex-1 flex justify-end items-end">
-				<Tooltip content="Image upload to expense" placement="bottom">
-					<div className="border-0 hover:broder rounded-lg p-2 hover:bg-white transition-all">
+				<Tooltip
+					content="Image upload to expense"
+					placement="bottom"
+					className="dark:text-foreground-500"
+				>
+					<div className="border-0 hover:broder rounded-lg p-2 hover:bg-white transition-all dark:hover:bg-foreground-50">
 						<Icons.Misc.Image className="size-6" />
 					</div>
 				</Tooltip>
@@ -128,12 +132,18 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 	}
 
 	return (
-		<div className="flex flex-col gap-1 bg-white rounded-lg transition-all ring-0 hover:ring-2 hover:ring-blue-500 group select-none p-1">
+		<div
+			className="flex flex-col gap-1 bg-white rounded-lg transition-all ring-0 hover:ring-2 hover:ring-blue-500 group select-none p-1
+			dark:bg-foreground-50
+		"
+		>
 			<div className="p-2 h-fit flex items-center gap-2">
 				<ExpenseIcon />
 				<div className="flex justify-between items-center w-full h-full gap-1">
 					<div
-						className="font-semibold w-full group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg h-full flex items-center p-1"
+						className="font-semibold w-full group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg h-full flex items-center p-1
+						dark:hover:bg-foreground-100
+						"
 						onClick={() => update({ show: true, isEdit: true, item: expense })}
 					>
 						{expense.description}
@@ -143,7 +153,9 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 			</div>
 
 			<div
-				className="p-2 group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg border-t h-full flex flex-col"
+				className="p-2 group-hover:cursor-pointer hover:bg-slate-100 transition-all rounded-lg border-t h-full flex flex-col dark:border-t-foreground-100
+					dark:hover:bg-foreground-100
+				"
 				onClick={() => updateDetails({ show: true, item: expense })}
 			>
 				<div className="flex items-center justify-between">

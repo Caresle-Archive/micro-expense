@@ -28,7 +28,7 @@ export default function ReportTable() {
 	const renderCell = useCallback((item: ReportEntity, columnKey: React.Key) => {
 		if (columnKey === "actions") {
 			return (
-				<TableCell className="flex items-center gap-2 w-fit">
+				<TableCell className="flex items-center gap-2 w-full">
 					<Tooltip
 						content="Download"
 						color="success"
@@ -70,10 +70,9 @@ export default function ReportTable() {
 		<ContainerExpensesView>
 			<ReportModal />
 			<Table
-				color="primary"
-				removeWrapper
+				color="secondary"
 				aria-label="Categories table"
-				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white"
+				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white dark:bg-foreground-50"
 				selectionMode="multiple"
 			>
 				<TableHeader>

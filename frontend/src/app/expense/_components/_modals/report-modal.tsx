@@ -43,7 +43,7 @@ export default function ReportModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Report</ModalHeader>
+				<ModalHeader className="dark:text-foreground-500">Report</ModalHeader>
 				<ModalBody>
 					<Input
 						placeholder="Name"

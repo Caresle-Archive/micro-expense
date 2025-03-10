@@ -33,8 +33,12 @@ export default function CategoryDeleteModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Category Delete</ModalHeader>
-				<ModalBody>Delete category</ModalBody>
+				<ModalHeader className="dark:text-foreground-500">
+					Category Delete
+				</ModalHeader>
+				<ModalBody className="dark:text-foreground-500">
+					Delete category
+				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
 						Cancel

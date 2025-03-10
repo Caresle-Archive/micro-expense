@@ -121,7 +121,7 @@ export default function CategoryModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader>Category</ModalHeader>
+				<ModalHeader className="dark:text-foreground-500">Category</ModalHeader>
 				<ModalBody>
 					<Input
 						placeholder="Name"
