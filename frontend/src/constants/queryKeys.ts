@@ -3,4 +3,5 @@ export const QueryKeys = {
 	EXPENSES: "expenses",
 	WALLETS: "wallets",
 	HOME: "home",
+	REPORT: "report",
 }
