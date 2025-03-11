@@ -21,7 +21,7 @@ const DetailsHeader = () => {
 	return (
 		<ModalHeader>
 			<div className="flex items-center justify-between w-full">
-				<div className="dark:text-foreground-200">
+				<div className="dark:text-foreground-500">
 					Details {item.description}
 				</div>
 				<div className="flex items-center gap-2 mr-2">

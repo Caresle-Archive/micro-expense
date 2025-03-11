@@ -40,7 +40,7 @@ const TimeFrameOptions = () => {
 
 const FilterByQuarter = () => {
 	return (
-		<div className="w-1/6">
+		<div className="w-1/4">
 			<Select aria-label="Quarter" placeholder="Quarter">
 				<SelectItem textValue="Q1" key="1" className="dark:text-foreground-500">
 					Q1
@@ -61,7 +61,7 @@ const FilterByQuarter = () => {
 
 const FilterByYear = () => {
 	return (
-		<div className="w-1/6">
+		<div className="w-1/4">
 			<Select aria-label="Year" placeholder="Year">
 				<SelectItem
 					textValue="2025"
@@ -96,10 +96,45 @@ const FilterByYear = () => {
 	)
 }
 
+const FilterByMonth = () => {
+	const months = [
+		"January",
+		"February",
+		"March",
+		"April",
+		"May",
+		"June",
+		"July",
+		"August",
+		"September",
+		"October",
+		"November",
+		"December",
+	]
+
+	return (
+		<div className="w-1/4">
+			<Select aria-label="Month" placeholder="Month">
+				{months.map(month => {
+					return (
+						<SelectItem
+							textValue={month}
+							key={month}
+							className="dark:text-foreground-500"
+						>
+							{month}
+						</SelectItem>
+					)
+				})}
+			</Select>
+		</div>
+	)
+}
+
 const FiltersByTimeFrame = () => {
 	const { timeFrame } = useExpenseViewStore(state => state)
 
-	if (timeFrame === ExpensesTimeFrameTypes.Month) return <></>
+	if (timeFrame === ExpensesTimeFrameTypes.Month) return <FilterByMonth />
 	if (timeFrame === ExpensesTimeFrameTypes.Quarter) return <FilterByQuarter />
 	if (timeFrame === ExpensesTimeFrameTypes.Year) return <FilterByYear />
 
