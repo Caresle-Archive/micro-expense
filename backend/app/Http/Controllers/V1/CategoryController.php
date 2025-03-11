@@ -5,11 +5,16 @@ namespace App\Http\Controllers\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
+use App\Services\DBCacheService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
 
 class CategoryController extends Controller
 {
+    public static $cache_key = "categories";
+
+    public function __construct(protected DBCacheService $db_cache) {}
+
     public function index(Request $request)
     {
         $cache_data = Redis::get('categories');
