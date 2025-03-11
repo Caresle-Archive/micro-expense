@@ -38,7 +38,7 @@ export default function HomePage() {
 				{/* Content */}
 				<Header />
 				<WalletSlider />
-				<div className="flex-1 grid grid-cols-2 grid-rows-2 gap-2 overflow-y-auto">
+				<div className="flex-1 hidden md:grid lg:grid-cols-2 lg:grid-rows-2 gap-2 overflow-y-auto">
 					<MonthlyExpenses />
 					<RecentTransactions />
 					<DangerZone />
