@@ -33,7 +33,7 @@ const SearchActions = () => {
 
 export default function CategoriesActions() {
 	return (
-		<div className="flex items-center justify-between">
+		<div className="flex items-center justify-between dark:bg-foreground-50 p-2 rounded-lg">
 			<FilterActions />
 			<SearchActions />
 		</div>

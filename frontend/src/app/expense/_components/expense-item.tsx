@@ -30,6 +30,7 @@ const ExpenseItemActions = ({ expense }: { expense: ExpenseEntity }) => {
 				<DropdownItem
 					key="edit"
 					startContent={<Icons.Actions.Edit className="size-4" />}
+					className="dark:text-foreground-500"
 					onPress={() =>
 						updateEdit({ show: true, isEdit: true, item: expense })
 					}

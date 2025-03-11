@@ -95,7 +95,7 @@ export default function CategoriesTable() {
 	)
 
 	return (
-		<div className="flex-1 flex flex-col overflow-y-auto p-4">
+		<div className="flex-1 flex flex-col overflow-y-auto">
 			<Table
 				aria-label="Categories table"
 				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1"
@@ -113,7 +113,7 @@ export default function CategoriesTable() {
 							No categories found
 						</div>
 					}
-					className="flex-1 bg-emerald-300 overflow-y-auto flex flex-col"
+					className="flex-1 overflow-y-auto flex flex-col"
 				>
 					{e => (
 						<TableRow key={e?.id + "test"}>

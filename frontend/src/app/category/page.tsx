@@ -20,7 +20,7 @@ export default function CategoryPage() {
 			<CategoryDeleteModal />
 			{/* Content */}
 			<Header />
-			<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto dark:bg-foreground-50 dark:text-foreground-500">
+			<div className="bg-white flex-1 rounded-lg shadow p-2 flex flex-col gap-2 overflow-y-auto dark:bg-foreground-100 dark:text-foreground-500">
 				<CategoriesActions />
 				<CategoriesTable />
 			</div>
