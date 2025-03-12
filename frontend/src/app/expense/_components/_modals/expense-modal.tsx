@@ -1,53 +1,24 @@
 import {
 	Button,
-	Input,
 	Modal,
 	ModalBody,
 	ModalContent,
 	ModalFooter,
 	ModalHeader,
-	Textarea,
 } from "@heroui/react"
 import { useExpenseStore } from "../../_states/expense.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { QueryKeys } from "../../../../constants/queryKeys"
 import ExpenseService from "../../../../services/expenses.service"
 import { ExpenseEntity } from "../../../../entities/expense.entity"
-import CategorySelect from "../category-select"
-import AmountInput from "../amount-input"
-import FileDropzone from "../file-dropzone"
-
-const Form = () => {
-	const { update, item } = useExpenseStore(state => state)
-	return (
-		<div className="flex flex-col gap-2 flex-1">
-			<Input
-				label="Description"
-				value={item?.description ?? ""}
-				onChange={e =>
-					update({ item: { ...item, description: e.target.value } })
-				}
-			/>
-			<CategorySelect />
-			<Input
-				label="Date"
-				type="date"
-				value={item?.date ?? ""}
-				onChange={e => update({ item: { ...item, date: e.target.value } })}
-			/>
-			<AmountInput />
-			<FileDropzone />
-			<Textarea
-				label="Notes"
-				value={item?.notes ?? ""}
-				onChange={e => update({ item: { ...item, notes: e.target.value } })}
-			/>
-		</div>
-	)
-}
+import { twMerge } from "tailwind-merge"
+import ExpenseForm from "./expense-form"
+import ShoppingListForm from "../shopping-list-form"
 
 export default function ExpenseModal() {
-	const { show, update, isEdit, item } = useExpenseStore(state => state)
+	const { show, update, isEdit, item, showShoppingList } = useExpenseStore(
+		state => state
+	)
 	const queryClient = useQueryClient()
 
 	const mut = useMutation({
@@ -78,14 +49,20 @@ export default function ExpenseModal() {
 		<Modal
 			isOpen={show}
 			onOpenChange={isOpen => update({ show: isOpen })}
-			className="max-w-[700px] min-h-[70vh]"
+			className={twMerge(
+				"max-w-[700px] min-h-[70vh] transition-all",
+				showShoppingList && "max-w-[1200px]"
+			)}
 		>
 			<ModalContent>
 				<ModalHeader className="dark:text-foreground-500">
 					{isEdit ? "Update Expense" : "Add Expense"}
 				</ModalHeader>
-				<ModalBody className="flex-1 flex flex-col">
-					<Form />
+				<ModalBody className="flex-1 flex flex-row">
+					<div className="max-w-[650px] flex-1 flex flex-col">
+						<ExpenseForm />
+					</div>
+					<ShoppingListForm />
 				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
