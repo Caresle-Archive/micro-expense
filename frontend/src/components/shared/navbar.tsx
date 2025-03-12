@@ -1,8 +1,10 @@
 import { Link } from "react-router"
 import Icons from "./icons"
-import { Tooltip } from "@heroui/react"
+import { Button, Tooltip } from "@heroui/react"
+import useTheme from "../../hook/useTheme"
 
 export default function Navbar() {
+	const theme = useTheme()
 	return (
 		<div
 			className="hidden md:flex bg-white rounded-lg p-2 shadow w-11 flex-col gap-2 justify-between
@@ -49,13 +51,26 @@ export default function Navbar() {
 				</Tooltip>
 			</div>
 			<div className="flex flex-col gap-2">
+				<Button
+					isIconOnly
+					size="sm"
+					onPress={() => theme.toggleTheme()}
+					variant="flat"
+					color="primary"
+				>
+					{theme.theme === "dark" ? (
+						<Icons.Actions.LightTheme className="size-5" />
+					) : (
+						<Icons.Actions.DarkTheme className="size-5" />
+					)}
+				</Button>
 				<Tooltip content="Logout" delay={100} placement="right">
 					<div
 						className="border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500
 					transition-all cursor-pointer hover:bg-black hover:text-white
 				"
 					>
-						<Icons.Actions.Logout />
+						<Icons.Actions.Logout className="size-5" />
 					</div>
 				</Tooltip>
 			</div>

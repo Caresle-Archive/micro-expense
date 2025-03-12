@@ -21,6 +21,8 @@ import {
 	LuLogOut,
 	LuCalendarDays,
 	LuCreditCard,
+	LuSun,
+	LuMoon,
 } from "react-icons/lu"
 
 const Icons = {
@@ -32,6 +34,8 @@ const Icons = {
 		Check: LuCircleCheck,
 		Logout: LuLogOut,
 		MenuHorizontal: LuEllipsis,
+		LightTheme: LuSun,
+		DarkTheme: LuMoon,
 	},
 	Navbar: {
 		Expenses: LuReceipt,
