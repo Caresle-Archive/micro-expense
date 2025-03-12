@@ -1,4 +1,4 @@
-import React, { useCallback } from "react"
+import React, { ReactNode, useCallback } from "react"
 import { useExpenses } from "../../_hooks/expenses-provider"
 import {
 	Button,
@@ -14,9 +14,13 @@ import { ExpenseEntity } from "../../../../entities/expense.entity"
 import Icons from "../../../../components/shared/icons"
 import { twMerge } from "tailwind-merge"
 import { APP_CATEGORY_STYLES } from "../../../../constants/styles"
+import { useExpenseDeleteStore } from "../../_states/expense-delete.state"
+import { useExpenseStore } from "../../_states/expense.state"
 
 export default function ExpenseTable() {
 	const { expenses } = useExpenses()
+	const { update: updateEdit } = useExpenseStore(state => state)
+	const { update: updateDelete } = useExpenseDeleteStore(state => state)
 
 	const renderCell = useCallback(
 		(item: ExpenseEntity, columnKey: React.Key) => {
@@ -29,7 +33,13 @@ export default function ExpenseTable() {
 							placement="bottom"
 							delay={300}
 						>
-							<Button isIconOnly size="sm" color="secondary" variant="flat">
+							<Button
+								isIconOnly
+								size="sm"
+								color="secondary"
+								variant="flat"
+								onPress={() => updateEdit({ item, show: true, isEdit: true })}
+							>
 								<Icons.Actions.Edit className="size-4" />
 							</Button>
 						</Tooltip>
@@ -39,7 +49,13 @@ export default function ExpenseTable() {
 							placement="bottom"
 							delay={300}
 						>
-							<Button isIconOnly size="sm" color="danger" variant="flat">
+							<Button
+								isIconOnly
+								size="sm"
+								color="danger"
+								variant="flat"
+								onPress={() => updateDelete({ item, show: true })}
+							>
 								<Icons.Actions.Delete className="size-4" />
 							</Button>
 						</Tooltip>
@@ -89,9 +105,13 @@ export default function ExpenseTable() {
 				)
 			}
 
-			return <TableCell>{item?.[columnKey as keyof ExpenseEntity]}</TableCell>
+			return (
+				<TableCell>
+					{item?.[columnKey as keyof ExpenseEntity] as ReactNode}
+				</TableCell>
+			)
 		},
-		[]
+		[updateDelete, updateEdit]
 	)
 
 	return (

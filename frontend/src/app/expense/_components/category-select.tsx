@@ -47,7 +47,7 @@ export default function CategorySelect() {
 			{category => (
 				<AutocompleteItem
 					key={category?.id}
-					className="flex items-center gap-2"
+					className="flex items-center gap-2 dark:text-foreground-500"
 					startContent={<GetIcon category={category} />}
 				>
 					{category?.name}
