@@ -1,11 +1,13 @@
 import { Button } from "@heroui/react"
 import Icons from "../../../components/shared/icons"
 import { useExpenseStore } from "../_states/expense.state"
+import { SpecialCategoryTypes } from "../../../constants/special_categories"
 
 export default function ShoppingListForm() {
-	const { showShoppingList } = useExpenseStore(state => state)
+	const { optionsModalShow } = useExpenseStore(state => state)
 
-	if (!showShoppingList) return <></>
+	if (optionsModalShow.view !== SpecialCategoryTypes.ShoppingList) return <></>
+	if (!optionsModalShow.show) return <></>
 
 	return (
 		<div className="flex-1 rounded-lg bg-foreground-100 dark:bg-foreground-100 p-2 flex">

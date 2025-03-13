@@ -16,7 +16,7 @@ import ExpenseForm from "./expense-form"
 import ShoppingListForm from "../shopping-list-form"
 
 export default function ExpenseModal() {
-	const { show, update, isEdit, item, showShoppingList } = useExpenseStore(
+	const { show, update, isEdit, item, optionsModalShow } = useExpenseStore(
 		state => state
 	)
 	const queryClient = useQueryClient()
@@ -51,7 +51,7 @@ export default function ExpenseModal() {
 			onOpenChange={isOpen => update({ show: isOpen })}
 			className={twMerge(
 				"max-w-[700px] min-h-[70vh] transition-all",
-				showShoppingList && "max-w-[1200px]"
+				optionsModalShow.show && "max-w-[1200px]"
 			)}
 		>
 			<ModalContent>
