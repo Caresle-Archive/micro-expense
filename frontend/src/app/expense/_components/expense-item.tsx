@@ -134,9 +134,13 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 
 	return (
 		<div
-			className="flex flex-col gap-1 bg-white rounded-lg transition-all ring-0 hover:ring-2 hover:ring-blue-500 group select-none p-1
-			dark:bg-foreground-50
-		"
+			className={twMerge(
+				`
+				flex flex-col gap-1 bg-white rounded-lg transition-all ring-0 hover:ring-2 hover:ring-blue-500 group select-none p-1 dark:bg-foreground-50
+			`,
+				selected &&
+					"ring-2 ring-purple-500/50 dark:hover:bg-purple-900/10 hover:ring-purple-500"
+			)}
 		>
 			<div className="p-2 h-fit flex items-center gap-2">
 				<ExpenseIcon />
