@@ -1,7 +1,7 @@
 import { Button } from "@heroui/react"
-import Icons from "../../../components/shared/icons"
-import { useExpenseStore } from "../_states/expense.state"
-import { SpecialCategoryTypes } from "../../../constants/special_categories"
+import Icons from "../../../../components/shared/icons"
+import { useExpenseStore } from "../../_states/expense.state"
+import { SpecialCategoryTypes } from "../../../../constants/special_categories"
 
 export default function ShoppingListForm() {
 	const { optionsModalShow } = useExpenseStore(state => state)

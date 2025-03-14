@@ -13,7 +13,8 @@ import ExpenseService from "../../../../services/expenses.service"
 import { ExpenseEntity } from "../../../../entities/expense.entity"
 import { twMerge } from "tailwind-merge"
 import ExpenseForm from "./expense-form"
-import ShoppingListForm from "../shopping-list-form"
+import ShoppingListForm from "../_special_categories/shopping-list-form"
+import FuelForm from "../_special_categories/fuel-form"
 
 export default function ExpenseModal() {
 	const { show, update, isEdit, item, optionsModalShow } = useExpenseStore(
@@ -50,19 +51,22 @@ export default function ExpenseModal() {
 			isOpen={show}
 			onOpenChange={isOpen => update({ show: isOpen })}
 			className={twMerge(
-				"max-w-[700px] min-h-[70vh] transition-all",
-				optionsModalShow.show && "max-w-[1200px]"
+				"max-w-[700px] h-[70vh] transition-all flex flex-col",
+				optionsModalShow.show && "max-w-[1200px] flex flex-col"
 			)}
 		>
 			<ModalContent>
 				<ModalHeader className="dark:text-foreground-500">
 					{isEdit ? "Update Expense" : "Add Expense"}
 				</ModalHeader>
-				<ModalBody className="flex-1 flex flex-row">
-					<div className="max-w-[650px] flex-1 flex flex-col">
+				<ModalBody className="flex-1 flex flex-row overflow-y-auto">
+					<div className="max-w-[650px] flex-1 flex flex-col overflow-y-auto">
 						<ExpenseForm />
 					</div>
+
+					{/* Special Categories forms */}
 					<ShoppingListForm />
+					<FuelForm />
 				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>

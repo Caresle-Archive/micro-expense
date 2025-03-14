@@ -9,7 +9,7 @@ export default function ExpenseForm() {
 	const { update, item, optionsModalShow } = useExpenseStore(state => state)
 
 	return (
-		<div className="flex flex-col gap-2 flex-1">
+		<div className="flex flex-col gap-2 flex-1 overflow-y-auto">
 			<Input
 				label="Description"
 				value={item?.description ?? ""}

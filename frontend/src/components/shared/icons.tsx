@@ -23,6 +23,8 @@ import {
 	LuCreditCard,
 	LuSun,
 	LuMoon,
+	LuFuel,
+	LuCircleMinus,
 } from "react-icons/lu"
 
 const Icons = {
@@ -36,6 +38,7 @@ const Icons = {
 		MenuHorizontal: LuEllipsis,
 		LightTheme: LuSun,
 		DarkTheme: LuMoon,
+		Remove: LuCircleMinus,
 	},
 	Navbar: {
 		Expenses: LuReceipt,
@@ -57,6 +60,7 @@ const Icons = {
 		Gym: LuDumbbell,
 		Shopping: LuShoppingBag,
 		Outside: LuIceCreamBowl,
+		Fuel: LuFuel,
 	},
 }
 
