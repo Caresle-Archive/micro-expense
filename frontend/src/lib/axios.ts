@@ -7,4 +7,7 @@ const instance = axios.create({
 	},
 })
 
+instance.defaults.withCredentials = true
+instance.defaults.withXSRFToken = true
+
 export const axiosInstance = instance

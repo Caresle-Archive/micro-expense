@@ -54,6 +54,7 @@ const SearchActions = () => {
 	const [search, setSearch] = useState("")
 
 	useEffect(() => {
+		if (originalExpenses?.length === 0) return
 		setExpenses(
 			originalExpenses.filter(expense =>
 				expense.description?.toLowerCase().includes(search.toLowerCase())
@@ -64,6 +65,7 @@ const SearchActions = () => {
 	return (
 		<div className="w-full md:w-1/3">
 			<Input
+				disabled={originalExpenses?.length === 0}
 				value={search}
 				onChange={e => setSearch(e.target.value)}
 				startContent={<Icons.Actions.Search className="size-4" />}
