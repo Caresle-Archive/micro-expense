@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\V1\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,6 @@ Route::prefix('v1')->group(function () {
     require __DIR__ . '/v1/home.php';
     require __DIR__ . '/v1/reports.php';
     require __DIR__ . '/v1/special_categories.php';
+
+    Route::post('/login', [LoginController::class, 'auth'])->middleware('web');
 });
