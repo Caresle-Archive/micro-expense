@@ -1,15 +1,24 @@
+import { AxiosError } from "axios"
 import { CategoryEntity } from "../entities/category.entity"
+import { UnauthorizedError } from "../errors/unauthorized.error"
 import { axiosInstance } from "../lib/axios"
 
 const BASE_PATH = "/v1/categories"
 
 export default class CategoryService {
-	static async getCategories() {
+	static async getCategories(): Promise<
+		CategoryEntity[] | Error | UnauthorizedError
+	> {
 		try {
 			const response = await axiosInstance.get(`${BASE_PATH}`)
 			return response.data
 		} catch (error) {
 			console.error(error)
+			if (error instanceof AxiosError) {
+				if (error.response?.status === 401) {
+					return new UnauthorizedError()
+				}
+			}
 			return []
 		}
 	}

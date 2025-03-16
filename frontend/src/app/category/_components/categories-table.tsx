@@ -16,6 +16,8 @@ import { QueryKeys } from "../../../constants/queryKeys"
 import CategoryService from "../../../services/category.service"
 import { useCallback, useMemo } from "react"
 import { CategoryEntity } from "../../../entities/category.entity"
+import { toast } from "sonner"
+import { UnauthorizedError } from "../../../errors/unauthorized.error"
 
 export default function CategoriesTable() {
 	const { update } = useCateogryStore(state => state)
@@ -23,7 +25,19 @@ export default function CategoriesTable() {
 
 	const QCategories = useQuery<CategoryEntity[]>({
 		queryKey: [QueryKeys.CATEGORIES],
-		queryFn: () => CategoryService.getCategories(),
+		queryFn: async () => {
+			const response = await CategoryService.getCategories()
+			if (response instanceof UnauthorizedError) {
+				toast.error("Unauthorized")
+				window.location.href = "/"
+				return []
+			}
+			if (response instanceof Error) {
+				toast.error("Error fetching categories")
+				return []
+			}
+			return []
+		},
 	})
 
 	const data = useMemo(() => QCategories?.data ?? [], [QCategories])
