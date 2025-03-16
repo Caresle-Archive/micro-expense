@@ -25,6 +25,7 @@ import {
 	LuMoon,
 	LuFuel,
 	LuCircleMinus,
+	LuCar,
 } from "react-icons/lu"
 
 const Icons = {
@@ -54,6 +55,7 @@ const Icons = {
 		NoData: LuDatabaseZap,
 		Wallet: LuWallet,
 		Settings: LuWrench,
+		Car: LuCar,
 	},
 	CategoryIcons: {
 		Food: LuCroissant,
