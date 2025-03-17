@@ -7,7 +7,9 @@ use App\Http\Requests\ExpenseRequest;
 use App\Http\Resources\ExpenseResource;
 use App\Models\Expense;
 use App\Services\DBCacheService;
+use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Storage;
 
 class ExpenseController extends Controller
@@ -18,7 +20,10 @@ class ExpenseController extends Controller
 
     public function index(Request $request)
     {
-        $has_key = $this->db_cache->get(self::$cache_key);
+        $user_id = Auth::user()->id;
+
+        Log::debug($user_id);
+        $has_key = $this->db_cache->get(self::$cache_key . $user_id);
 
         if (isset($has_key))
             return response()->json(ExpenseResource::collection(json_decode($has_key)), 200, ['X-Cache' => 'Redis']);
@@ -26,9 +31,10 @@ class ExpenseController extends Controller
         $expenses = Expense::with('category')
             ->orderByDesc('stamp')
             ->orderBy('description')
+            ->where('user_id', $user_id)
             ->limit(100)->get();
 
-        $this->db_cache->set(self::$cache_key, json_encode($expenses));
+        $this->db_cache->set(self::$cache_key . $user_id, json_encode($expenses));
         return response()->json(ExpenseResource::collection($expenses));
     }
 
@@ -36,6 +42,7 @@ class ExpenseController extends Controller
     {
         try {
             $validated = $request->validated();
+            $user_id = Auth::user()->id;
 
             if (isset($validated['file'])) {
                 $image_data = base64_decode($validated['file']);
@@ -47,10 +54,10 @@ class ExpenseController extends Controller
             }
 
             $validated['dollar_price'] = -1;
-
+            $validated['user_id'] = $user_id;
             $created = Expense::create($validated);
 
-            $this->db_cache->delete(self::$cache_key);
+            $this->db_cache->delete(self::$cache_key . $user_id);
             // return response()->json(new ExpenseResource((object)$created));
             return response()->json("ok");
 
@@ -63,6 +70,7 @@ class ExpenseController extends Controller
     {
         try {
             $validated = $request->validated();
+            $user_id = Auth::user()->id;
 
             if (isset($validated['file'])) {
                 $image_data = base64_decode($validated['file']);
@@ -75,7 +83,7 @@ class ExpenseController extends Controller
             Expense::where('id', $expense->id)->update($validated);
 
             $validated["id"] = $expense->id;
-            $this->db_cache->delete(self::$cache_key);
+            $this->db_cache->delete(self::$cache_key . $user_id);
 
             // return response()->json(new ExpenseResource((object)$validated));
             return response()->json("ok");
@@ -86,8 +94,10 @@ class ExpenseController extends Controller
 
     public function destroy(Expense $expense)
     {
+        $user_id = Auth::user()->id;
+
         $expense->delete();
-        $this->db_cache->delete(self::$cache_key);
+        $this->db_cache->delete(self::$cache_key . $user_id);
         // return new ExpenseResource($expense);
         return response()->json("ok");
     }
