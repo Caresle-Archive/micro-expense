@@ -36,7 +36,7 @@ export default function CategoriesTable() {
 				toast.error("Error fetching categories")
 				return []
 			}
-			return []
+			return response
 		},
 	})
 
@@ -107,6 +107,20 @@ export default function CategoriesTable() {
 		},
 		[update, updateDelete]
 	)
+
+	if (QCategories?.isLoading) {
+		return (
+			<div className="flex-1 flex flex-col overflow-y-auto">
+				<div
+					className="flex-1 flex justify-center items-center flex-col text-foreground-500 dark:bg-foreground-50 bg-foreground-100 transition-all rounded-lg
+					animate-pulse
+				"
+				>
+					Loading...
+				</div>
+			</div>
+		)
+	}
 
 	return (
 		<div className="flex-1 flex flex-col overflow-y-auto">

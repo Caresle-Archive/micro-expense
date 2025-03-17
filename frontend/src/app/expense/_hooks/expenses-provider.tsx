@@ -34,7 +34,10 @@ export default function ExpensesProvider({
 		queryFn: ExpenseService.getExpenses,
 	})
 
-	const originalExpenses = useMemo(() => QExpenses?.data ?? [], [QExpenses])
+	const originalExpenses = useMemo(
+		() => QExpenses?.data ?? [],
+		[QExpenses?.data]
+	)
 
 	const [expenses, setExpenses] = useState<ExpenseEntity[]>([])
 
