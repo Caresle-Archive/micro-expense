@@ -24,6 +24,7 @@ class ExpenseRequest extends FormRequest
         return [
             'description' => 'required|string|min:1|max:255',
             'category_id' => 'required|integer|exists:categories,id',
+            'wallet_id' => 'required|integer|exists:wallets,id',
             'amount' => 'required|numeric|min:0',
             'currency' => 'required|string|min:1|max:3',
             'notes' => 'nullable|string|min:1|max:255',

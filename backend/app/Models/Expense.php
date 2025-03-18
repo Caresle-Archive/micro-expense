@@ -17,11 +17,17 @@ class Expense extends Model
         'dollar_price',
         'stamp',
         'file_path',
-        'user_id'
+        'user_id',
+        'wallet_id',
     ];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function wallet()
+    {
+        return $this->belongsTo(Wallet::class);
     }
 }

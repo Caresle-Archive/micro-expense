@@ -22,13 +22,12 @@ class ExpenseController extends Controller
     {
         $user_id = Auth::user()->id;
 
-        Log::debug($user_id);
         $has_key = $this->db_cache->get(self::$cache_key . $user_id);
 
         if (isset($has_key))
             return response()->json(ExpenseResource::collection(json_decode($has_key)), 200, ['X-Cache' => 'Redis']);
 
-        $expenses = Expense::with('category')
+        $expenses = Expense::with(['category', 'wallet'])
             ->orderByDesc('stamp')
             ->orderBy('description')
             ->where('user_id', $user_id)
