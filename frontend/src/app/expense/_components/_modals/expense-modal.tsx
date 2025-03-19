@@ -51,7 +51,7 @@ export default function ExpenseModal() {
 			isOpen={show}
 			onOpenChange={isOpen => update({ show: isOpen })}
 			className={twMerge(
-				"max-w-[700px] h-[70vh] transition-all flex flex-col",
+				"max-w-[700px] h-[85vh] transition-all flex flex-col",
 				optionsModalShow.show && "max-w-[1200px] flex flex-col"
 			)}
 		>

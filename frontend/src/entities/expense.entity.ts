@@ -13,6 +13,7 @@ export interface ExpenseEntity {
 	filePath?: string
 	fileUrl?: string
 	meta?: ExpenseMetaInfo
+	wallet_id: number
 }
 
 export interface ExpenseMetaInfo {

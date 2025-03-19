@@ -4,6 +4,7 @@ import AmountInput from "../amount-input"
 import FileDropzone from "../file-dropzone"
 import { useExpenseStore } from "../../_states/expense.state"
 import SpecialCategoriesSelector from "../special-categories-selector"
+import WalletSelector from "../wallet-selector"
 
 export default function ExpenseForm() {
 	const { update, item, optionsModalShow } = useExpenseStore(state => state)
@@ -26,6 +27,7 @@ export default function ExpenseForm() {
 				onChange={e => update({ item: { ...item, date: e.target.value } })}
 			/>
 			<AmountInput />
+			<WalletSelector />
 			<FileDropzone />
 			<Textarea
 				label="Notes"
