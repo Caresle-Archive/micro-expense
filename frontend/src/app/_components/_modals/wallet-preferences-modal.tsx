@@ -6,6 +6,7 @@ import {
 	ModalContent,
 	ModalFooter,
 	ModalHeader,
+	Switch,
 } from "@heroui/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { WalletEntity } from "../../../entities/wallet.entity"
@@ -48,6 +49,7 @@ export default function WalletPreferencesModal() {
 						value={item?.name}
 						onChange={e => update({ item: { ...item, name: e.target.value } })}
 					/>
+					<Switch>enable</Switch>
 				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
