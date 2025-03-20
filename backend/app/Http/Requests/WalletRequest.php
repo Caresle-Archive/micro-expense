@@ -23,6 +23,12 @@ class WalletRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
+            'enabled' => 'required|boolean',
+            'currency_id' => 'required|integer|exists:currencies,id',
+            'limit_per_month' => 'required|integer|exists:currencies,id',
+            'take_for_balance' => 'required|boolean',
+            'credit_card' => 'required|boolean',
+            'credit_limit' => 'sometimes|integer|exists:currencies,id',
         ];
     }
 }
