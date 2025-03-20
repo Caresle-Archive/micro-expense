@@ -13,6 +13,13 @@ class Wallet extends Model
     protected $fillable = [
         'name',
         'user_id',
+        'enabled',
+        'currency_id',
+        'limit_per_month',
+        'take_for_balance',
+        'credit_card',
+        'credit_limit',
+        'cut_off_day'
     ];
 
     public function user(): BelongsTo
