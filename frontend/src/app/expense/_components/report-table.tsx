@@ -17,14 +17,7 @@ import { QueryKeys } from "../../../constants/queryKeys"
 import Icons from "../../../components/shared/icons"
 import ReportModal from "./_modals/report-modal"
 
-export default function ReportTable() {
-	const QReports = useQuery<ReportEntity[]>({
-		queryKey: [QueryKeys.REPORT],
-		queryFn: () => ReportService.getReport(),
-	})
-
-	const data = useMemo(() => QReports?.data ?? [], [QReports])
-
+const ReportTableContent = ({ data }: { data: ReportEntity[] }) => {
 	const renderCell = useCallback((item: ReportEntity, columnKey: React.Key) => {
 		if (columnKey === "actions") {
 			return (
@@ -67,35 +60,58 @@ export default function ReportTable() {
 	}, [])
 
 	return (
+		<Table
+			color="secondary"
+			aria-label="Categories table"
+			className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white dark:bg-foreground-50"
+			selectionMode="multiple"
+		>
+			<TableHeader>
+				<TableColumn key={"name"}>Name</TableColumn>
+				<TableColumn key={"description"}>Description</TableColumn>
+				<TableColumn key={"actions"}>Actions</TableColumn>
+			</TableHeader>
+			<TableBody
+				items={data}
+				emptyContent={
+					<div className="flex-1 h-full flex items-center justify-center overflow-y-auto">
+						No reports found
+					</div>
+				}
+				className="flex-1  overflow-y-auto flex flex-col w-full"
+			>
+				{e => (
+					<TableRow key={e?.id}>
+						{columnKey => renderCell(e, columnKey)}
+					</TableRow>
+				)}
+			</TableBody>
+		</Table>
+	)
+}
+
+const Loader = () => {
+	return (
+		<div className="w-full h-full flex justify-center items-center transition-all animate-pulse text-slate-800 flex-col gap-1">
+			<Icons.Misc.Refresh className="size-32 animate-spin" />
+			Loading Report Data
+		</div>
+	)
+}
+
+export default function ReportTable() {
+	const QReports = useQuery<ReportEntity[]>({
+		queryKey: [QueryKeys.REPORT],
+		queryFn: () => ReportService.getReport(),
+	})
+
+	const data = useMemo(() => QReports?.data ?? [], [QReports])
+
+	return (
 		<ContainerExpensesView>
 			<ReportModal />
-			<Table
-				color="secondary"
-				aria-label="Categories table"
-				className="flex-1 flex flex-col overflow-y-auto rounded-lg shadow p-1 bg-white dark:bg-foreground-50"
-				selectionMode="multiple"
-			>
-				<TableHeader>
-					<TableColumn key={"name"}>Name</TableColumn>
-					<TableColumn key={"description"}>Description</TableColumn>
-					<TableColumn key={"actions"}>Actions</TableColumn>
-				</TableHeader>
-				<TableBody
-					items={data}
-					emptyContent={
-						<div className="flex-1 h-full flex items-center justify-center overflow-y-auto">
-							No reports found
-						</div>
-					}
-					className="flex-1  overflow-y-auto flex flex-col w-full"
-				>
-					{e => (
-						<TableRow key={e?.id}>
-							{columnKey => renderCell(e, columnKey)}
-						</TableRow>
-					)}
-				</TableBody>
-			</Table>
+			{QReports?.isLoading && <Loader />}
+			{!QReports?.isLoading && <ReportTableContent data={data} />}
 		</ContainerExpensesView>
 	)
 }
