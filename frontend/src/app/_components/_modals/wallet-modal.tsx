@@ -19,21 +19,47 @@ import { CURRENCIES } from "../../../constants/currencies"
 import { Key, useState } from "react"
 
 const OptionsCheckbox = () => {
+	const { item, update } = useWalletStore(state => state)
+
 	return (
 		<div className="flex items-center gap-2">
-			<Switch>Enable</Switch>
-			<Switch>Use for balance</Switch>
-			<Switch>Credit Card</Switch>
+			<Switch
+				isSelected={item?.enabled}
+				onValueChange={e => update({ item: { ...item, enabled: e } })}
+			>
+				Enable
+			</Switch>
+			<Switch
+				isSelected={item?.takeForBalance}
+				onValueChange={e => update({ item: { ...item, takeForBalance: e } })}
+			>
+				Use for balance
+			</Switch>
+			<Switch
+				isSelected={item?.creditCard}
+				onValueChange={e => update({ item: { ...item, creditCard: e } })}
+			>
+				Credit Card
+			</Switch>
 		</div>
 	)
 }
 
 const LimitSection = () => {
 	const [combobox, setCombobox] = useState<Key | null>(null)
+	const { item, update } = useWalletStore(state => state)
 
 	return (
 		<div className="flex items-center gap-2">
-			<Input label="Limit per month" />
+			<Input
+				label="Limit per month"
+				type="number"
+				min={0}
+				value={item?.limitPerMonth?.toString() ?? "0"}
+				onChange={e =>
+					update({ item: { ...item, limitPerMonth: +e.target.value } })
+				}
+			/>
 			<Autocomplete
 				label={"Select a Currency"}
 				className="w-full"
@@ -42,6 +68,7 @@ const LimitSection = () => {
 				selectedKey={combobox?.toString()}
 				onSelectionChange={e => {
 					setCombobox(e ?? null)
+					update({ item: { ...item, currencyId: e as number } })
 				}}
 			>
 				{currency => (
@@ -53,10 +80,30 @@ const LimitSection = () => {
 }
 
 const CreditCardSection = () => {
+	const { update, item } = useWalletStore(state => state)
+
+	if (!item.creditCard) return <></>
+
 	return (
 		<div className="flex items-center gap-2">
-			<Input label="Credit limit" />
-			<Input label="Cut off date" />
+			<Input
+				label="Credit limit"
+				type="number"
+				min={0}
+				value={item?.creditLimit?.toString() ?? "0"}
+				onChange={e =>
+					update({ item: { ...item, creditLimit: +e.target.value } })
+				}
+			/>
+			<Input
+				label="Cut off date"
+				type="date"
+				value={item?.cutOffDate?.toString() ?? ""}
+				onChange={e => {
+					console.log(e.target.value)
+					// return update({ item: { ...item, cutOffDate: new Date(e.target.value) } })
+				}}
+			/>
 		</div>
 	)
 }
@@ -82,7 +129,8 @@ export default function WalletModal() {
 	const onSubmit = () => {
 		if (!isEdit) item.id = 0
 
-		mut.mutate(item)
+		console.log(item)
+		// mut.mutate(item)
 	}
 
 	return (
@@ -100,9 +148,9 @@ export default function WalletModal() {
 						value={item?.name}
 						onChange={e => update({ item: { ...item, name: e.target.value } })}
 					/>
+					<OptionsCheckbox />
 					<LimitSection />
 					<CreditCardSection />
-					<OptionsCheckbox />
 				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
