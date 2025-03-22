@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import MainLayout from "../components/layouts/main-layout"
 import WalletModal from "./_components/_modals/wallet-modal"
-import WalletPreferencesModal from "./_components/_modals/wallet-preferences-modal"
 import WalletSlider from "./_components/wallet-slider"
 import { QueryKeys } from "../constants/queryKeys"
 import HomeService from "../services/home.service"
@@ -34,7 +33,6 @@ export default function HomePage() {
 			<MainLayout className="flex flex-col gap-2 overflow-y-auto">
 				{/* Modals */}
 				<WalletModal />
-				<WalletPreferencesModal />
 				{/* Content */}
 				<Header />
 				<WalletSlider />

@@ -1,10 +1,10 @@
 import { Button, Tooltip } from "@heroui/react"
-import { useWalletPreferencesStore } from "../../../app/_state/wallet-preferences.state"
 import { WalletEntity } from "../../../entities/wallet.entity"
 import Icons from "../icons"
+import { useWalletStore } from "../../../app/_state/wallet.state"
 
 export default function Wallet({ wallet }: { wallet: WalletEntity }) {
-	const { update } = useWalletPreferencesStore(state => state)
+	const { update } = useWalletStore(state => state)
 	return (
 		<div
 			className="bg-white rounded-lg p-2 h-[15vh] flex flex-col gap-2 transition-all duration-300 ring-0 hover:ring-2
@@ -24,7 +24,7 @@ export default function Wallet({ wallet }: { wallet: WalletEntity }) {
 						isIconOnly
 						variant="flat"
 						size="sm"
-						onPress={() => update({ item: wallet, show: true })}
+						onPress={() => update({ item: wallet, show: true, isEdit: true })}
 					>
 						<Icons.Misc.Settings className="size-5" />
 					</Button>
