@@ -18,7 +18,7 @@ export default class ExpenseService {
 	static async createExpense(data: ExpenseEntity) {
 		try {
 			const fileValue = data.meta?.file
-			let file = null
+			let file = undefined
 			if (fileValue) {
 				file = await fileToBase64(fileValue)
 			}
@@ -37,7 +37,8 @@ export default class ExpenseService {
 	static async updateExpense(data: ExpenseEntity) {
 		try {
 			const fileValue = data.meta?.file
-			let file = null
+
+			let file = undefined
 			if (fileValue) {
 				file = await fileToBase64(fileValue)
 			}

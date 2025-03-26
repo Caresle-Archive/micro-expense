@@ -1,20 +1,28 @@
 import { useQuery } from "@tanstack/react-query"
 import { QueryKeys } from "../../../constants/queryKeys"
 import WalletService from "../../../services/wallet.service"
-import { Key, useMemo, useState } from "react"
+import { Key, useEffect, useMemo, useState } from "react"
 import { Autocomplete, AutocompleteItem } from "@heroui/react"
 import { WalletEntity } from "../../../entities/wallet.entity"
 import { useExpenseStore } from "../_states/expense.state"
 
 export default function WalletSelector() {
 	const [walletCombobox, setWalletCombobox] = useState<Key | null>(null)
-	const { update, item } = useExpenseStore(state => state)
+	const { update, item, show, isEdit } = useExpenseStore(state => state)
 	const QWallets = useQuery<WalletEntity[]>({
 		queryKey: [QueryKeys.WALLETS],
 		queryFn: () => WalletService.getWallets(),
 	})
 
 	const wallets = useMemo(() => QWallets?.data ?? [], [QWallets])
+
+	useEffect(() => {
+		if (show && isEdit) {
+			const wallet = wallets.find(w => w.id === item?.wallet_id)
+			setWalletCombobox(wallet?.id ?? null)
+		}
+	}, [show, isEdit, wallets, item?.wallet_id])
+
 	return (
 		<Autocomplete
 			label={"Select a wallet"}

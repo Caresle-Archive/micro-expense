@@ -87,7 +87,7 @@ class ExpenseController extends Controller
             // return response()->json(new ExpenseResource((object)$validated));
             return response()->json("ok");
         } catch (\Exception $e) {
-            return response()->json(['error' => 'upload failed'], 400);
+            return response()->json(['error' => $e->getMessage()], 400);
         }
     }
 

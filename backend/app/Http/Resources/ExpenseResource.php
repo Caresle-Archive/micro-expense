@@ -24,6 +24,7 @@ class ExpenseResource extends JsonResource
             'notes' => $this->notes,
             'date' => $this->stamp,
             'category' => new CategoryResource((object)$this->category) ?? null,
+            'wallet_id' => $this->wallet_id,
             'filePath' => $this->file_path,
             'fileUrl' => Storage::url($this->file_path)
         ];
