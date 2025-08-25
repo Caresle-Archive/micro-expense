@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\SpecialCategory;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,14 +14,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $total = SpecialCategory::query()->get()->count();
 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-        $this->call(
-            SpecialCategoriesSeeder::class,
-        );
+        if ($total <= 0) {
+            $this->call(
+                SpecialCategoriesSeeder::class,
+            );
+        }
+
+        $total = User::query()->get()->count();
+
+        if ($total <= 0) {
+            $this->call(AdminUserSeeder::class);
+        }
     }
 }
