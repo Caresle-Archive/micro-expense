@@ -2,7 +2,7 @@ import { useHome } from "../_hooks/useHome"
 
 const MonthlyContainer = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<div className="bg-white rounded-lg p-2 flex-1 flex items-center justify-center font-semibold shadow">
+		<div className="bg-white rounded-lg p-2 flex-1 flex items-center justify-center font-semibold shadow dark:bg-foreground-50">
 			{children}
 		</div>
 	)
