@@ -38,8 +38,8 @@ export default function LoginPage() {
 					<Input
 						disabled={mut.isPending}
 						type="text"
-						placeholder="Username"
-						label="Username"
+						placeholder="test@test.com"
+						label="Email"
 						value={email}
 						onChange={e => setEmail(e.target.value)}
 					/>

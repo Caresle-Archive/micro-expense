@@ -20,6 +20,7 @@ instance.interceptors.response.use(
 	error => {
 		if (error instanceof AxiosError) {
 			if (error.response?.status === 401) {
+				console.error(error)
 				window.location.href = "/login"
 			}
 		}
