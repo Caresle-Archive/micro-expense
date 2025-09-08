@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Currency;
 use App\Models\SpecialCategory;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -26,6 +27,12 @@ class DatabaseSeeder extends Seeder
 
         if ($total <= 0) {
             $this->call(AdminUserSeeder::class);
+        }
+
+        $total = Currency::query()->get()->count();
+
+        if ($total <= 0) {
+            $this->call(CurrenciesSeeder::class);
         }
     }
 }
