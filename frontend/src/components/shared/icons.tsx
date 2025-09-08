@@ -27,6 +27,12 @@ import {
 	LuCircleMinus,
 	LuCar,
 	LuRefreshCcw,
+	LuChevronRight,
+	LuChevronLeft,
+	LuChevronUp,
+	LuChevronDown,
+	LuChevronsRight,
+	LuChevronsLeft,
 } from "react-icons/lu"
 
 const Icons = {
@@ -41,6 +47,12 @@ const Icons = {
 		LightTheme: LuSun,
 		DarkTheme: LuMoon,
 		Remove: LuCircleMinus,
+		FirstPage: LuChevronsLeft,
+		LastPage: LuChevronsRight,
+		DropdownOpen: LuChevronDown,
+		DropdownClosed: LuChevronUp,
+		PaginationLeft: LuChevronLeft,
+		PaginationRight: LuChevronRight,
 	},
 	Navbar: {
 		Expenses: LuReceipt,
