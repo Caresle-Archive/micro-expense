@@ -18,7 +18,8 @@ export default function WalletSlider() {
 		const allWallets = QWallet?.data ?? []
 		return allWallets.slice(0, 3)
 	}, [QWallet?.data])
-	const { update } = useWalletStore(state => state)
+	
+	const { update } = useWalletStore.getState()
 
 	return (
 		<section className="bg-white rounded-lg shadow p-2 dark:bg-foreground-50">
