@@ -12,7 +12,9 @@ export class WalletMapper {
 			credit_limit: entity.creditLimit,
 			limit_per_month: entity.limitPerMonth,
 			currency_id: entity.currencyId,
-			cut_off_date: entity.cutOffDate,
+			cut_off_day: entity.cutOffDate
+				? entity.cutOffDate?.getDate?.()?.toString()
+				: null,
 		}
 	}
 
@@ -27,7 +29,7 @@ export class WalletMapper {
 			creditLimit: json.credit_limit,
 			limitPerMonth: json.limit_per_month,
 			currencyId: json.currency_id,
-			cutOffDate: json.cut_off_date,
+			cutOffDate: json.cut_off_day,
 		}
 	}
 }

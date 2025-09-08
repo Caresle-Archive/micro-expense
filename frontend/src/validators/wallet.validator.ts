@@ -8,6 +8,7 @@ export const walletSchema = z.object({
 	takeForBalance: z.boolean().default(true),
 	creditCard: z.boolean().default(false),
 	creditLimit: z.coerce.number().int().optional().nullable(),
+	cutOffDate: z.nullable(z.date()).optional(),
 })
 
 export const walletUpdateSchema = walletSchema.extend({
