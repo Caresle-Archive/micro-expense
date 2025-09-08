@@ -1,16 +1,29 @@
 import { create } from "zustand"
 import { CategoryEntity } from "../../../entities/category.entity"
 
-interface CategoryState {
+type State = {
 	item: CategoryEntity
 	show: boolean
 	isEdit: boolean
-	update: (state: Partial<CategoryState>) => void
+	errors: Partial<Record<keyof Omit<CategoryEntity, "id">, string[]>>
 }
 
-export const useCateogryStore = create<CategoryState>(set => ({
+type Actions = {
+	update: (state: Partial<CategoryState>) => void
+	closeModal: () => void
+}
+
+type CategoryState = State & Actions
+
+const initialState: State = {
 	item: {} as CategoryEntity,
 	show: false,
 	isEdit: false,
+	errors: {},
+}
+
+export const useCateogryStore = create<CategoryState>(set => ({
+	...initialState,
 	update: state => set({ ...state }),
+	closeModal: () => set({ show: false, isEdit: false }),
 }))

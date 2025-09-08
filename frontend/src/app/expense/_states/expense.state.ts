@@ -2,21 +2,34 @@ import { create } from "zustand"
 import { ExpenseEntity } from "../../../entities/expense.entity"
 import { SpecialCategoryTypes } from "../../../constants/special_categories"
 
-interface ExpenseState {
+type State = {
 	item: ExpenseEntity
-	optionsModalShow: { view: SpecialCategoryTypes | null; show: boolean }
 	show: boolean
 	isEdit: boolean
-	update: (state: Partial<ExpenseState>) => void
+	errors: Partial<Record<keyof Omit<ExpenseEntity, "id">, string[]>>
+	optionsModalShow: { view: SpecialCategoryTypes | null; show: boolean }
 }
 
-export const useExpenseStore = create<ExpenseState>(set => ({
+type Actions = {
+	update: (state: Partial<ExpenseState>) => void
+	closeModal: () => void
+}
+
+type ExpenseState = State & Actions
+
+const initialState: State = {
 	item: {} as ExpenseEntity,
 	show: false,
 	isEdit: false,
-	update: state => set({ ...state }),
+	errors: {},
 	optionsModalShow: {
 		view: null,
 		show: false,
 	},
+}
+
+export const useExpenseStore = create<ExpenseState>(set => ({
+	...initialState,
+	update: state => set({ ...state }),
+	closeModal: () => set({ show: false, isEdit: false }),
 }))

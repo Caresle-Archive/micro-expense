@@ -9,3 +9,7 @@ export const walletSchema = z.object({
 	creditCard: z.boolean(),
 	creditLimit: z.coerce.number().int().optional().nullable(),
 })
+
+export const walletUpdateSchema = walletSchema.extend({
+	id: z.coerce.number().int(),
+})
