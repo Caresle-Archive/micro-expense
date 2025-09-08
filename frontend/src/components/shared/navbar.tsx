@@ -4,8 +4,8 @@ import useTheme from "../../hook/useTheme"
 import NavbarItem from "./navbar/navbar-item"
 import { routes } from "../../constants/routes"
 import { useLocation } from "react-router"
-import { useState } from "react"
 import { twMerge } from "tailwind-merge"
+import { useNavbar } from "../../hook/use-navbar"
 
 const LogoutButton = ({ isOpen = false }: { isOpen?: boolean }) => {
 	return (
@@ -52,7 +52,7 @@ const ThemeSwitcher = ({ isOpen = false }: { isOpen?: boolean }) => {
 
 export default function Navbar() {
 	const location = useLocation()
-	const [isOpen, setIsOpen] = useState(false)
+	const { isOpen, toggleNavbar } = useNavbar()
 
 	return (
 		<div
@@ -66,7 +66,7 @@ export default function Navbar() {
 					isIconOnly={!isOpen}
 					size="sm"
 					variant="light"
-					onPress={() => setIsOpen(!isOpen)}
+					onPress={toggleNavbar}
 				>
 					{isOpen ? <Icons.Actions.FirstPage /> : <Icons.Actions.LastPage />}
 					{isOpen && <span className="text-sm">Micro Expense</span>}
