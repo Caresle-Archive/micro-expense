@@ -14,9 +14,9 @@ import { useReportStore } from "../_states/report.state"
 import { ReportEntity } from "../../../entities/report.entity"
 
 const FilterActions = () => {
-	const { update } = useExpenseStore(state => state)
-	const { update: updateWallet } = useWalletStore(state => state)
-	const { update: updateReport } = useReportStore(state => state)
+	const { update } = useExpenseStore.getState()
+	const { update: updateWallet } = useWalletStore.getState()
+	const { update: updateReport } = useReportStore.getState()
 	const { view } = useExpenseViewStore(state => state)
 
 	const onAdd = () => {
