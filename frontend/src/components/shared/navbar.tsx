@@ -1,78 +1,90 @@
-import { Link } from "react-router"
 import Icons from "./icons"
 import { Button, Tooltip } from "@heroui/react"
 import useTheme from "../../hook/useTheme"
+import NavbarItem from "./navbar/navbar-item"
+import { routes } from "../../constants/routes"
+import { useLocation } from "react-router"
+import { useState } from "react"
+import { twMerge } from "tailwind-merge"
+
+const LogoutButton = ({ isOpen = false }: { isOpen?: boolean }) => {
+	return (
+		<Tooltip content="Logout" delay={100} placement="right" isDisabled={isOpen}>
+			<div
+				className={twMerge(
+					`border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-red-500 text-red-500
+					transition-all cursor-pointer hover:bg-red-500 hover:text-white
+				`,
+					isOpen && "w-full justify-start"
+				)}
+			>
+				<Icons.Actions.Logout className="size-5" />
+				{isOpen && <span className="text-sm">Logout</span>}
+			</div>
+		</Tooltip>
+	)
+}
+
+const ThemeSwitcher = ({ isOpen = false }: { isOpen?: boolean }) => {
+	const theme = useTheme()
+
+	return (
+		<Button
+			isIconOnly={!isOpen}
+			size="sm"
+			onPress={() => theme.toggleTheme()}
+			variant="flat"
+			color="primary"
+		>
+			{theme.theme === "dark" ? (
+				<Icons.Actions.LightTheme className="size-5" />
+			) : (
+				<Icons.Actions.DarkTheme className="size-5" />
+			)}
+			{isOpen && (
+				<span className="text-sm">
+					{theme.theme === "dark" ? "Light Theme" : "Dark Theme"}
+				</span>
+			)}
+		</Button>
+	)
+}
 
 export default function Navbar() {
-	const theme = useTheme()
+	const location = useLocation()
+	const [isOpen, setIsOpen] = useState(false)
+
 	return (
 		<div
-			className="hidden md:flex bg-white rounded-lg p-2 shadow w-11 flex-col gap-2 justify-between
-			dark:bg-foreground-50
-		"
+			className={twMerge(
+				`hidden md:flex bg-white rounded-lg p-2 shadow w-11 flex-col gap-2 justify-between dark:bg-foreground-50`,
+				isOpen && "w-40"
+			)}
 		>
 			<div className="flex flex-col gap-2">
-				<Tooltip
-					content="Home"
-					delay={100}
-					placement="right"
-					className="dark:text-foreground-500"
+				<Button
+					isIconOnly={!isOpen}
+					size="sm"
+					variant="light"
+					onPress={() => setIsOpen(!isOpen)}
 				>
-					<div className="size-8 bg-black rounded-lg text-white flex items-center justify-center">
-						<Link to="/">
-							<Icons.Navbar.Home />
-						</Link>
-					</div>
-				</Tooltip>
-
-				<Tooltip
-					content="Categories"
-					delay={100}
-					placement="right"
-					className="dark:text-foreground-500"
-				>
-					<div className="border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500 dark:border-foreground-200">
-						<Link to="/categories">
-							<Icons.Actions.Add />
-						</Link>
-					</div>
-				</Tooltip>
-				<Tooltip
-					content="Expenses"
-					delay={100}
-					placement="right"
-					className="dark:text-foreground-500"
-				>
-					<div className="border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500 dark:border-foreground-200">
-						<Link to="/expenses">
-							<Icons.Navbar.Expenses />
-						</Link>
-					</div>
-				</Tooltip>
+					{isOpen ? <Icons.Actions.FirstPage /> : <Icons.Actions.LastPage />}
+					{isOpen && <span className="text-sm">Micro Expense</span>}
+				</Button>
+				{routes.map(route => (
+					<NavbarItem
+						key={route.path}
+						isOpen={isOpen}
+						isCurrentPath={location.pathname === route.path}
+						route={route.path}
+						icon={route.icon}
+						name={route.name}
+					/>
+				))}
 			</div>
 			<div className="flex flex-col gap-2">
-				<Button
-					isIconOnly
-					size="sm"
-					onPress={() => theme.toggleTheme()}
-					variant="flat"
-					color="primary"
-				>
-					{theme.theme === "dark" ? (
-						<Icons.Actions.LightTheme className="size-5" />
-					) : (
-						<Icons.Actions.DarkTheme className="size-5" />
-					)}
-				</Button>
-				<Tooltip content="Logout" delay={100} placement="right">
-					<div
-						className="border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500
-					transition-all cursor-pointer hover:bg-black hover:text-white
-				"
-					>
-						<Icons.Actions.Logout className="size-5" />
-					</div>
-				</Tooltip>
+				<ThemeSwitcher isOpen={isOpen} />
+				<LogoutButton isOpen={isOpen} />
 			</div>
 		</div>
 	)
