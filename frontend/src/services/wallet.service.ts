@@ -8,7 +8,10 @@ export default class WalletService {
 	static async getWallets() {
 		try {
 			const response = await axiosInstance.get(`${BASE_PATH}`)
-			return response.data
+			const data = response.data.map((item: Record<string, any>) =>
+				WalletMapper.toEntity(item)
+			)
+			return data
 		} catch (error) {
 			console.error(error)
 			return []

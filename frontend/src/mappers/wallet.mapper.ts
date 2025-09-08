@@ -15,4 +15,19 @@ export class WalletMapper {
 			cut_off_date: entity.cutOffDate,
 		}
 	}
+
+	static toEntity(json: Record<string, any>): WalletEntity {
+		return {
+			id: json.id,
+			name: json.name,
+			userId: json.user_id,
+			enabled: Boolean(json.enabled),
+			takeForBalance: json.take_for_balance,
+			creditCard: Boolean(json.credit_card),
+			creditLimit: json.credit_limit,
+			limitPerMonth: json.limit_per_month,
+			currencyId: json.currency_id,
+			cutOffDate: json.cut_off_date,
+		}
+	}
 }
