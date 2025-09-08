@@ -10,3 +10,7 @@ export const expenseSchema = z.object({
 	stamp: z.coerce.date(),
 	file: z.string().min(1).optional().nullable(),
 })
+
+export const expenseUpdateSchema = expenseSchema.extend({
+	id: z.coerce.number().int(),
+})
