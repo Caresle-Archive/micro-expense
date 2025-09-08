@@ -12,7 +12,10 @@ import { useWalletStore } from "../../_state/wallet.state"
 import { WalletEntity } from "../../../entities/wallet.entity"
 import WalletService from "../../../services/wallet.service"
 import { QueryKeys } from "../../../constants/queryKeys"
-import { walletSchema } from "../../../validators/wallet.validator"
+import {
+	walletSchema,
+	walletSchemaCreditValidation,
+} from "../../../validators/wallet.validator"
 import { toast } from "sonner"
 import z from "zod"
 import OptionsCheckbox from "./options-checkbox"
@@ -50,7 +53,24 @@ export default function WalletModal() {
 			return
 		}
 
-		mut.mutate({ id: item.id, ...valdiated.data } as WalletEntity)
+		const validatedCredit = () => {
+			if (valdiated.data.creditCard) {
+				const isValid = walletSchemaCreditValidation.safeParse(item)
+				if (!isValid.success) {
+					toast.error("Please check the credit card fields")
+					const formatted = z.flattenError(isValid.error).fieldErrors
+					console.log(formatted)
+					update({ errors: formatted })
+					return null
+				}
+				return { ...isValid.data, ...valdiated.data }
+			}
+			return { ...valdiated.data, creditLimit: null, cutOffDate: null }
+		}
+
+		const value = validatedCredit()
+
+		mut.mutate({ id: item.id, ...value } as WalletEntity)
 	}
 
 	return (

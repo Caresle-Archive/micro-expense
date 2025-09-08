@@ -16,10 +16,10 @@ export default function MonthlyExpenses() {
 			<h2 className="font-semibold">Monthly Expenses</h2>
 			<div className="bg-slate-200 flex-1 rounded-lg p-2 dark:bg-foreground-100 flex gap-2">
 				<MonthlyContainer>
-					Total: $ {homeData?.general_totals?.total}
+					Total: $ {homeData?.general_totals?.total ?? 0}
 				</MonthlyContainer>
 				<MonthlyContainer>
-					Total Expenses: {homeData?.general_totals?.total_expenses}
+					Total Expenses: {homeData?.general_totals?.total_expenses ?? 0}
 				</MonthlyContainer>
 			</div>
 		</div>
