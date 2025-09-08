@@ -1,5 +1,6 @@
 import { WalletEntity } from "../entities/wallet.entity"
 import { axiosInstance } from "../lib/axios"
+import { WalletMapper } from "../mappers/wallet.mapper"
 
 const BASE_PATH = "/v1/wallets"
 
@@ -16,7 +17,8 @@ export default class WalletService {
 
 	static async createWallet(data: WalletEntity) {
 		try {
-			await axiosInstance.post(`${BASE_PATH}`, data)
+			const json = WalletMapper.toJson(data)
+			await axiosInstance.post(`${BASE_PATH}`, json)
 			return true
 		} catch (error) {
 			console.error(error)
@@ -26,7 +28,8 @@ export default class WalletService {
 
 	static async updateWallet(data: WalletEntity) {
 		try {
-			await axiosInstance.put(`${BASE_PATH}/${data.id}`, data)
+			const json = WalletMapper.toJson(data)
+			await axiosInstance.put(`${BASE_PATH}/${data.id}`, json)
 			return true
 		} catch (error) {
 			console.error(error)
