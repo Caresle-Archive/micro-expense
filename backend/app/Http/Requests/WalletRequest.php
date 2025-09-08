@@ -28,7 +28,8 @@ class WalletRequest extends FormRequest
             'limit_per_month' => 'required|integer|min:0',
             'take_for_balance' => 'required|boolean',
             'credit_card' => 'required|boolean',
-            'credit_limit' => 'sometimes|integer|exists:currencies,id',
+            'credit_limit' => 'sometimes|integer|nullable',
+            'cut_off_day' => 'sometimes|string|nullable',
         ];
     }
 }
