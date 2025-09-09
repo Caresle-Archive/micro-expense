@@ -71,28 +71,28 @@ const TimeFrameOptions = () => {
 				</DropdownTrigger>
 				<DropdownMenu aria-label="Time Frame Options">
 					<DropdownItem
-						className="flex items-center gap-2"
+						className="flex items-center gap-2 dark:text-foreground"
 						key={ExpensesTimeFrameTypes.Month}
 						onPress={() => onTimeFrameChange(ExpensesTimeFrameTypes.Month)}
 						startContent={<Icons.Misc.Calendar className="size-4" />}
 					>
-						<span>Month</span>
+						Month
 					</DropdownItem>
 					<DropdownItem
-						className="flex items-center gap-2"
+						className="flex items-center gap-2 dark:text-foreground"
 						key={ExpensesTimeFrameTypes.Quarter}
 						onPress={() => onTimeFrameChange(ExpensesTimeFrameTypes.Quarter)}
 						startContent={<Icons.Misc.Calendar className="size-4" />}
 					>
-						<span>Quarter</span>
+						Quarter
 					</DropdownItem>
 					<DropdownItem
-						className="flex items-center gap-2"
+						className="flex items-center gap-2 dark:text-foreground"
 						key={ExpensesTimeFrameTypes.Year}
 						onPress={() => onTimeFrameChange(ExpensesTimeFrameTypes.Year)}
 						startContent={<Icons.Misc.Calendar className="size-4" />}
 					>
-						<span>Year</span>
+						Year
 					</DropdownItem>
 				</DropdownMenu>
 			</Dropdown>

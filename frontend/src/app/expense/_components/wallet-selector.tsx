@@ -8,7 +8,8 @@ import { useExpenseStore } from "../_states/expense.state"
 
 export default function WalletSelector() {
 	const [walletCombobox, setWalletCombobox] = useState<Key | null>(null)
-	const { update, item, show, isEdit } = useExpenseStore(state => state)
+	const { update, item, show, isEdit, errors } = useExpenseStore(state => state)
+	const isInvalid = Object.keys(errors).length > 0
 	const QWallets = useQuery<WalletEntity[]>({
 		queryKey: [QueryKeys.WALLETS],
 		queryFn: () => WalletService.getWallets(),
@@ -25,6 +26,8 @@ export default function WalletSelector() {
 
 	return (
 		<Autocomplete
+			isInvalid={isInvalid && !!errors?.wallet_id?.length}
+			errorMessage={errors?.wallet_id?.[0]}
 			label={"Select a wallet"}
 			items={wallets}
 			itemID="id"

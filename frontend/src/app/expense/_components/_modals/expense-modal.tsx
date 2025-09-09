@@ -15,6 +15,9 @@ import { twMerge } from "tailwind-merge"
 import ExpenseForm from "./expense-form"
 import ShoppingListForm from "../_special_categories/shopping-list-form"
 import FuelForm from "../_special_categories/fuel-form"
+import { expenseSchema } from "../../../../validators/expense.validator"
+import z from "zod"
+import { toast } from "sonner"
 
 export default function ExpenseModal() {
 	const { show, update, isEdit, item, optionsModalShow } = useExpenseStore(
@@ -43,7 +46,16 @@ export default function ExpenseModal() {
 			item.id = 0
 		}
 
-		mut.mutate(item)
+		const validated = expenseSchema.safeParse(item)
+
+		if (!validated.success) {
+			const fields = z.flattenError(validated.error).fieldErrors
+			update({ errors: fields })
+			toast.error("Please check the form fields")
+			return
+		}
+
+		// mut.mutate(item)
 	}
 
 	return (
