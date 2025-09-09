@@ -9,7 +9,10 @@ export default class ExpenseService {
 	static async getExpenses() {
 		try {
 			const response = await axiosInstance.get(`${BASE_PATH}`)
-			return response.data ?? []
+			const expenses = response.data.map((item: Record<string, any>) =>
+				ExpenseMapper.toEntity(item)
+			)
+			return expenses as ExpenseEntity[]
 		} catch (error) {
 			console.error(error)
 			return []

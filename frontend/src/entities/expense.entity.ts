@@ -1,4 +1,5 @@
 import { CategoryEntity } from "./category.entity"
+import { Currency } from "./currency.entity"
 
 export interface ExpenseEntity {
 	id: number
@@ -7,6 +8,7 @@ export interface ExpenseEntity {
 	category?: CategoryEntity
 	amount: number
 	currency: string
+	currencyData?: Currency
 	notes: string
 	dollar_price: number
 	date: Date

@@ -14,6 +14,7 @@ import {
 } from "@heroui/react"
 import { useExpenseDetailsStore } from "../_states/expense-details.state"
 import { useState } from "react"
+import moment from "moment"
 
 const ExpenseItemActions = ({ expense }: { expense: ExpenseEntity }) => {
 	const { update: updateEdit } = useExpenseStore(state => state)
@@ -166,11 +167,11 @@ export default function ExpenseItem({ expense }: { expense: ExpenseEntity }) {
 				onClick={() => updateDetails({ show: true, item: expense })}
 			>
 				<div className="flex items-center justify-between">
-					{expense.date}
+					{expense.date && moment.utc(expense.date).format("YYYY-MM-DD")}
 					<div className="flex items-center gap-1 font-semibold">
 						<span>$</span>
 						<span>{expense.amount}</span>
-						{expense.currency}
+						{expense.currencyData?.symbol}
 					</div>
 				</div>
 				<Notes />
