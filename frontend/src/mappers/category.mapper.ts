@@ -10,4 +10,14 @@ export class CategoryMapper {
 			color: entity.color,
 		}
 	}
+
+	static toEntity(json: Record<string, any>): CategoryEntity {
+		return {
+			id: json.id,
+			name: json.name,
+			description: json.description,
+			icon: json.icon,
+			color: json.color,
+		}
+	}
 }
