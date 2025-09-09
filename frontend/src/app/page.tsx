@@ -9,8 +9,9 @@ import { useMemo } from "react"
 import { HomeProvider } from "./_hooks/useHome"
 import MonthlyExpenses from "./_components/monthly-expenses"
 import CategoriesBreakdown from "./_components/categories-breakdown"
-import DangerZone from "./_components/danger-zone"
 import RecentTransactions from "./_components/recent-transactions"
+import BudgetAlerts from "./_components/budget-alerts"
+import WalletDeleteModal from "./_components/_modals/wallet-delete-modal"
 
 const Header = () => {
 	return (
@@ -33,13 +34,14 @@ export default function HomePage() {
 			<MainLayout className="flex flex-col gap-2 overflow-y-auto">
 				{/* Modals */}
 				<WalletModal />
+				<WalletDeleteModal />
 				{/* Content */}
 				<Header />
 				<WalletSlider />
 				<div className="flex-1 hidden md:grid lg:grid-cols-2 lg:grid-rows-2 gap-2 overflow-y-auto">
 					<MonthlyExpenses />
 					<RecentTransactions />
-					<DangerZone />
+					<BudgetAlerts />
 					<CategoriesBreakdown />
 				</div>
 			</MainLayout>
