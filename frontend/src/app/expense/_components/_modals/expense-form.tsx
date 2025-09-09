@@ -3,8 +3,8 @@ import CategorySelect from "../category-select"
 import AmountInput from "../amount-input"
 import FileDropzone from "../file-dropzone"
 import { useExpenseStore } from "../../_states/expense.state"
-import SpecialCategoriesSelector from "../special-categories-selector"
 import WalletSelector from "../wallet-selector"
+import moment from "moment"
 
 export default function ExpenseForm() {
 	const { update, item, optionsModalShow, errors } = useExpenseStore(
@@ -23,15 +23,19 @@ export default function ExpenseForm() {
 					update({ item: { ...item, description: e.target.value } })
 				}
 			/>
-			<SpecialCategoriesSelector />
+			{/* <SpecialCategoriesSelector /> */}
 			{!optionsModalShow?.show && <CategorySelect />}
 			<Input
 				isInvalid={isInvalid && !!errors?.date?.length}
 				errorMessage={errors?.date?.[0]}
 				label="Date"
 				type="date"
-				value={item?.date ?? ""}
-				onChange={e => update({ item: { ...item, date: e.target.value } })}
+				value={
+					item?.date ? moment.utc(item?.date).format("YYYY-MM-DD") ?? "" : ""
+				}
+				onChange={e =>
+					update({ item: { ...item, date: new Date(e.target.value) } })
+				}
 			/>
 			<AmountInput />
 			<WalletSelector />

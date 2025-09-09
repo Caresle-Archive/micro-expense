@@ -55,7 +55,7 @@ export default function ExpenseModal() {
 			return
 		}
 
-		// mut.mutate(item)
+		mut.mutate({ id: item.id, ...validated.data } as ExpenseEntity)
 	}
 
 	return (

@@ -4,11 +4,14 @@ import Icons from "../../../components/shared/icons"
 import { twMerge } from "tailwind-merge"
 import { useExpenseStore } from "../_states/expense.state"
 
-export default function FileDropzone() {
+interface FileDropzoneProps {
+	isInvalid?: boolean
+}
+
+export default function FileDropzone({ isInvalid }: FileDropzoneProps) {
 	const { item, update } = useExpenseStore(state => state)
 	const onDrop = useCallback(
 		(acceptedFiles: File[]) => {
-			console.log(acceptedFiles)
 			update({
 				item: {
 					...item,
@@ -61,7 +64,9 @@ export default function FileDropzone() {
 					dark:bg-foreground-100 dark:border-foreground-200 dark:text-foreground-500
 				`,
 				isDragActive &&
-					"bg-blue-50 border-blue-300 dark:border-blue-500 dark:bg-blue-500/10"
+					"bg-blue-50 border-blue-300 dark:border-blue-500 dark:bg-blue-500/10",
+				isInvalid &&
+					"border-danger-500 dark:border-danger-500 bg-danger-100 dark:bg-danger-500/10 text-danger dark:text-danger"
 			)}
 		>
 			<input {...getInputProps()} />

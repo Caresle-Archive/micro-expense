@@ -21,7 +21,12 @@ const FilterActions = () => {
 
 	const onAdd = () => {
 		if (view === ExpenseView.Expenses) {
-			update({ show: true, isEdit: false, item: {} as ExpenseEntity })
+			update({
+				show: true,
+				isEdit: false,
+				item: {} as ExpenseEntity,
+				errors: {},
+			})
 		}
 
 		if (view === ExpenseView.Wallets) {
