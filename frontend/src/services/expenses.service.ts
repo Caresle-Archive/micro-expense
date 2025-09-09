@@ -1,6 +1,7 @@
 import { ExpenseEntity } from "../entities/expense.entity"
 import { fileToBase64 } from "../helpers/convert"
 import { axiosInstance } from "../lib/axios"
+import { ExpenseMapper } from "../mappers/expense.mapper"
 
 const BASE_PATH = "/v1/expenses"
 
@@ -22,9 +23,10 @@ export default class ExpenseService {
 			if (fileValue) {
 				file = await fileToBase64(fileValue)
 			}
+
+			const body = ExpenseMapper.toJson(data)
 			await axiosInstance.post(`${BASE_PATH}`, {
-				...data,
-				stamp: data.date,
+				...body,
 				file,
 			})
 			return true
@@ -42,9 +44,10 @@ export default class ExpenseService {
 			if (fileValue) {
 				file = await fileToBase64(fileValue)
 			}
-			await axiosInstance.put(`${BASE_PATH}/${data.id}`, {
-				...data,
-				stamp: data.date,
+
+			const body = ExpenseMapper.toJson(data)
+			await axiosInstance.put(`${BASE_PATH}/${body.id}`, {
+				...body,
 				file,
 			})
 			return true
