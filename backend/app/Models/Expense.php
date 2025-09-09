@@ -23,11 +23,16 @@ class Expense extends Model
 
     public function category()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'category_id', 'id');
     }
 
     public function wallet()
     {
-        return $this->belongsTo(Wallet::class);
+        return $this->belongsTo(Wallet::class, 'wallet_id', 'id');
+    }
+
+    public function currency_data()
+    {
+        return $this->belongsTo(Currency::class, 'currency', 'id');
     }
 }

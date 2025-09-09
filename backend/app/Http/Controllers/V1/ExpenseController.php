@@ -16,7 +16,9 @@ class ExpenseController extends Controller
 {
     protected static $cache_key = 'expenses';
 
-    public function __construct(protected DBCacheService $db_cache) {}
+    public function __construct(protected DBCacheService $db_cache)
+    {
+    }
 
     public function index(Request $request)
     {
@@ -27,7 +29,12 @@ class ExpenseController extends Controller
         if (isset($has_key))
             return response()->json(ExpenseResource::collection(json_decode($has_key)), 200, ['X-Cache' => 'Redis']);
 
-        $expenses = Expense::with(['category', 'wallet'])
+        $expenses = Expense::with(['category', 'wallet', 'currency_data'])
+            ->orderByDesc('stamp')
+            ->orderBy('description')
+            ->where('user_id', $user_id)
+            ->limit(100)->get();
+        $expenses = Expense::with(['category', 'wallet', 'currency_data'])
             ->orderByDesc('stamp')
             ->orderBy('description')
             ->where('user_id', $user_id)
