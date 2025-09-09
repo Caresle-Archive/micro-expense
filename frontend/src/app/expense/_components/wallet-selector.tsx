@@ -19,28 +19,29 @@ export default function WalletSelector() {
 
 	useEffect(() => {
 		if (show && isEdit) {
-			const wallet = wallets.find(w => w.id === item?.wallet_id)
+			const wallet = wallets.find(w => w.id === item?.walletId)
 			setWalletCombobox(wallet?.id ?? null)
 		}
-	}, [show, isEdit, wallets, item?.wallet_id])
+	}, [show, isEdit, wallets, item?.walletId])
 
 	return (
 		<Autocomplete
-			isInvalid={isInvalid && !!errors?.wallet_id?.length}
-			errorMessage={errors?.wallet_id?.[0]}
+			isInvalid={isInvalid && !!errors?.walletId?.length}
+			errorMessage={errors?.walletId?.[0]}
 			label={"Select a wallet"}
 			items={wallets}
 			itemID="id"
-			selectedKey={walletCombobox?.toString()}
+			selectedKey={walletCombobox?.toString() ?? null}
 			onSelectionChange={e => {
 				setWalletCombobox(e ?? null)
-				update({ item: { ...item, wallet_id: e as number } })
+				update({ item: { ...item, walletId: e as number } })
 			}}
 		>
 			{wallet => (
 				<AutocompleteItem
 					key={wallet?.id}
 					className="flex items-center gap-2 dark:text-foreground-500"
+					textValue={wallet?.name}
 				>
 					{wallet?.name}
 				</AutocompleteItem>

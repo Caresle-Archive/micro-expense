@@ -8,22 +8,29 @@ import { useExpenseStore } from "../_states/expense.state"
 import Icons from "../../../components/shared/icons"
 
 export default function CategorySelect() {
-	const { update, item, show, isEdit } = useExpenseStore(state => state)
+	const { update, item, show, isEdit, errors } = useExpenseStore(state => state)
 	const [categoryCombobox, setCategoryCombobox] = useState<Key | null>(null)
+	const isInvalid = Object.keys(errors).length > 0
 
 	const QCategories = useQuery<CategoryEntity[]>({
 		queryKey: [QueryKeys.CATEGORIES],
-		queryFn: () => CategoryService.getCategories(),
+		queryFn: async () => {
+			const result = await CategoryService.getCategories()
+			if (result instanceof Error) {
+				throw result
+			}
+			return result
+		},
 	})
 
 	const data = useMemo(() => QCategories?.data ?? [], [QCategories])
 
 	useEffect(() => {
 		if (show && isEdit) {
-			const category = data.find(c => c.id === item?.category_id)
+			const category = data.find(c => c.id === item?.categoryId)
 			setCategoryCombobox(category?.id ?? null)
 		}
-	}, [show, isEdit, data, item?.category_id])
+	}, [show, isEdit, data, item?.categoryId])
 
 	const GetIcon = ({ category }: { category: CategoryEntity }) => {
 		if (!category?.icon) return <Icons.Actions.Add className="size-4" />
@@ -35,13 +42,15 @@ export default function CategorySelect() {
 
 	return (
 		<Autocomplete
+			isInvalid={isInvalid && !!errors?.categoryId?.length}
+			errorMessage={errors?.categoryId?.[0]}
 			label={"Select a Category"}
 			items={data}
 			itemID="id"
-			selectedKey={categoryCombobox?.toString()}
+			selectedKey={categoryCombobox?.toString() ?? null}
 			onSelectionChange={e => {
 				setCategoryCombobox(e ?? null)
-				update({ item: { ...item, category_id: e as number } })
+				update({ item: { ...item, categoryId: e as number } })
 			}}
 		>
 			{category => (
@@ -49,6 +58,7 @@ export default function CategorySelect() {
 					key={category?.id}
 					className="flex items-center gap-2 dark:text-foreground-500"
 					startContent={<GetIcon category={category} />}
+					textValue={category?.name}
 				>
 					{category?.name}
 				</AutocompleteItem>

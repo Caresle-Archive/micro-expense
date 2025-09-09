@@ -16,7 +16,7 @@ export default function AmountInput() {
 	}, [item?.currency, show, isEdit])
 
 	return (
-		<div className="flex flex-col md:flex-row md:items-center gap-2">
+		<div className="flex flex-col md:flex-row md:items-start gap-2">
 			<Input
 				isInvalid={isInvalid && !!errors?.amount?.length}
 				errorMessage={errors?.amount?.[0]}
@@ -34,14 +34,16 @@ export default function AmountInput() {
 				className="md:w-1/4 w-full"
 				items={CURRENCIES}
 				itemID="id"
-				selectedKey={combobox?.toString()}
+				selectedKey={combobox?.toString() ?? null}
 				onSelectionChange={e => {
 					setCombobox(e ?? null)
 					update({ item: { ...item, currency: e as string } })
 				}}
 			>
 				{currency => (
-					<AutocompleteItem key={currency?.id}>{currency?.id}</AutocompleteItem>
+					<AutocompleteItem key={currency?.id} textValue={currency.symbol}>
+						{currency?.symbol}
+					</AutocompleteItem>
 				)}
 			</Autocomplete>
 		</div>
