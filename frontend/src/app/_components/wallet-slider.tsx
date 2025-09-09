@@ -18,7 +18,7 @@ export default function WalletSlider() {
 		const allWallets = QWallet?.data ?? []
 		return allWallets.slice(0, 3)
 	}, [QWallet?.data])
-	
+
 	const { update } = useWalletStore.getState()
 
 	return (

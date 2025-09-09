@@ -3,14 +3,15 @@ import { Button, Tooltip } from "@heroui/react"
 import useTheme from "../../hook/useTheme"
 import NavbarItem from "./navbar/navbar-item"
 import { routes } from "../../constants/routes"
-import { useLocation } from "react-router"
+import { Link, useLocation } from "react-router"
 import { twMerge } from "tailwind-merge"
 import { useNavbar } from "../../hook/use-navbar"
 
 const LogoutButton = ({ isOpen = false }: { isOpen?: boolean }) => {
 	return (
 		<Tooltip content="Logout" delay={100} placement="right" isDisabled={isOpen}>
-			<div
+			<Link
+				to="/login"
 				className={twMerge(
 					`border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-red-500 text-red-500
 					transition-all cursor-pointer hover:bg-red-500 hover:text-white
@@ -20,8 +21,19 @@ const LogoutButton = ({ isOpen = false }: { isOpen?: boolean }) => {
 			>
 				<Icons.Actions.Logout className="size-5" />
 				{isOpen && <span className="text-sm">Logout</span>}
-			</div>
+			</Link>
 		</Tooltip>
+	)
+}
+
+const UserSection = () => {
+	const { isOpen } = useNavbar()
+
+	return (
+		<div className="flex items-center gap-2 bg-slate-200 p-2 w-full rounded-lg">
+			<Icons.Misc.User />
+			{isOpen && <div>Username</div>}
+		</div>
 	)
 }
 
@@ -58,7 +70,7 @@ export default function Navbar() {
 		<div
 			className={twMerge(
 				`hidden md:flex bg-white rounded-lg p-2 shadow w-11 flex-col gap-2 justify-between dark:bg-foreground-50`,
-				isOpen && "w-40"
+				isOpen && "w-[200px]"
 			)}
 		>
 			<div className="flex flex-col gap-2">
@@ -83,6 +95,7 @@ export default function Navbar() {
 				))}
 			</div>
 			<div className="flex flex-col gap-2">
+				<UserSection />
 				<ThemeSwitcher isOpen={isOpen} />
 				<LogoutButton isOpen={isOpen} />
 			</div>

@@ -26,20 +26,22 @@ export default function NavbarItem({
 			placement="right"
 			className="dark:text-foreground-500"
 		>
-			<div
+			<Link
+				to={route}
 				className={twMerge(
-					`border flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500 dark:border-foreground-200
+					`flex items-center justify-center gap-2 rounded-lg p-2 size-8 border-slate-500 dark:border-foreground-200
 						transition-all cursor-pointer hover:bg-black hover:text-white
 					`,
-					isCurrentPath && "bg-black text-white hover:bg-black/80",
+					isCurrentPath &&
+						"bg-slate-300 text-black/80 hover:bg-black/80 font-semibold",
 					isOpen && "w-full justify-start"
 				)}
 			>
-				<Link to={route} className="flex items-center gap-2">
+				<div className="flex items-center gap-2">
 					{icon}
 					{isOpen && <span className="text-sm">{name}</span>}
-				</Link>
-			</div>
+				</div>
+			</Link>
 		</Tooltip>
 	)
 }

@@ -34,6 +34,7 @@ import {
 	LuChevronsRight,
 	LuChevronsLeft,
 	LuInfo,
+	LuUser,
 } from "react-icons/lu"
 
 const Icons = {
@@ -72,6 +73,7 @@ const Icons = {
 		Car: LuCar,
 		Refresh: LuRefreshCcw,
 		Info: LuInfo,
+		User: LuUser,
 	},
 	CategoryIcons: {
 		Food: LuCroissant,
