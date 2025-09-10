@@ -16,6 +16,7 @@ import { twMerge } from "tailwind-merge"
 import { APP_CATEGORY_STYLES } from "../../../../constants/styles"
 import { useExpenseDeleteStore } from "../../_states/expense-delete.state"
 import { useExpenseStore } from "../../_states/expense.state"
+import moment from "moment"
 
 export default function ExpenseTable() {
 	const { expenses } = useExpenses()
@@ -103,6 +104,11 @@ export default function ExpenseTable() {
 						</div>
 					</TableCell>
 				)
+			}
+
+			if (columnKey === "date") {
+				const date = moment.utc(item.date).format("MMM DD, YYYY")
+				return <TableCell>{date}</TableCell>
 			}
 
 			return (

@@ -24,13 +24,13 @@ export default function ExpenseTab() {
 			>
 				Wallets
 			</Button>
-			<Button
+			{/* <Button
 				variant={view === ExpenseView.Reports ? "solid" : "flat"}
 				onPress={() => update({ view: ExpenseView.Reports })}
 				startContent={<Icons.Misc.Expand className="size-4" />}
 			>
 				Reports
-			</Button>
+			</Button> */}
 		</ButtonGroup>
 	)
 }
