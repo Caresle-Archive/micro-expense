@@ -2,6 +2,7 @@ import { AxiosError } from "axios"
 import { UnauthorizedError } from "../errors/unauthorized.error"
 import { axiosInstance } from "../lib/axios"
 import { BudgetAlertEntity } from "../entities/budget-alert.entity"
+import { BudgetAlertMapper } from "../mappers/budget-alert.mapper"
 
 const BASE_PATH = "/v1/budget_alert"
 
@@ -11,7 +12,10 @@ export default class BudgetAlertService {
 	> {
 		try {
 			const response = await axiosInstance.get(`${BASE_PATH}`)
-			return response.data
+			const data = response.data.map((item: Record<string, any>) =>
+				BudgetAlertMapper.toEntity(item)
+			)
+			return data
 		} catch (error) {
 			console.error(error)
 			if (error instanceof AxiosError) {
@@ -25,7 +29,8 @@ export default class BudgetAlertService {
 
 	static async createBudgetAlert(data: BudgetAlertEntity) {
 		try {
-			await axiosInstance.post(`${BASE_PATH}`, data)
+			const body = BudgetAlertMapper.toJson(data)
+			await axiosInstance.post(`${BASE_PATH}`, body)
 			return true
 		} catch (error) {
 			console.error(error)
@@ -35,7 +40,8 @@ export default class BudgetAlertService {
 
 	static async updateBudgetAlert(data: BudgetAlertEntity) {
 		try {
-			await axiosInstance.put(`${BASE_PATH}/${data.id}`, data)
+			const body = BudgetAlertMapper.toJson(data)
+			await axiosInstance.put(`${BASE_PATH}/${body.id}`, body)
 			return true
 		} catch (error) {
 			console.error(error)
