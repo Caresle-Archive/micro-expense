@@ -36,7 +36,10 @@ php artisan migrate
 php artisan db:seed
 ```
 
-7. Run the serve
+7. Run the scripts in the sql folder, they are needed to create a functions and views that
+   the app needs
+
+8. Run the serve
 
 ```bash
 php artisan serve
