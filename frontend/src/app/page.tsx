@@ -12,6 +12,7 @@ import CategoriesBreakdown from "./_components/categories-breakdown"
 import RecentTransactions from "./_components/recent-transactions"
 import BudgetAlerts from "./_components/budget-alerts"
 import WalletDeleteModal from "./_components/_modals/wallet-delete-modal"
+import BudgetAlertDeleteModal from "./_components/_modals/budget-alert-delete-modal"
 
 export default function HomePage() {
 	const QHome = useQuery<HomeEntity>({
@@ -27,6 +28,7 @@ export default function HomePage() {
 				{/* Modals */}
 				<WalletModal />
 				<WalletDeleteModal />
+				<BudgetAlertDeleteModal />
 				{/* Content */}
 				<WalletSlider />
 				<div className="flex-1 hidden md:grid lg:grid-cols-2 lg:grid-rows-2 gap-2 overflow-y-auto">
