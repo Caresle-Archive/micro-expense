@@ -1,7 +1,7 @@
 # Micro Expense
 
 Personal expense tracking app with the goal of being able to upload my own expenses and track them depending
-on the wallets that I have set up. Also providing a simple way to track fuel and shopping lists.
+on the wallets that I have set up.
 
 ## Table of Contents
 
