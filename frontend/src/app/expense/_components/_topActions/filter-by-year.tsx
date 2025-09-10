@@ -24,28 +24,28 @@ export default function FilterByYear() {
 			>
 				<SelectItem
 					textValue="2025"
-					key="1"
+					key="2025"
 					className="dark:text-foreground-500"
 				>
 					2025
 				</SelectItem>
 				<SelectItem
 					textValue="2024"
-					key="2"
+					key="2024"
 					className="dark:text-foreground-500"
 				>
 					2024
 				</SelectItem>
 				<SelectItem
 					textValue="2023"
-					key="3"
+					key="2023"
 					className="dark:text-foreground-500"
 				>
 					2023
 				</SelectItem>
 				<SelectItem
 					textValue="2022"
-					key="4"
+					key="2022"
 					className="dark:text-foreground-500"
 				>
 					2022

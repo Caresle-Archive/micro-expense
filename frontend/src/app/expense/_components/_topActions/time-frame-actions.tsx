@@ -16,13 +16,38 @@ import { useNavbar } from "../../../../hook/use-navbar"
 import FilterByQuarter from "./filter-by-quarter"
 import FilterByYear from "./filter-by-year"
 import FilterByMonth from "./filter-by-month"
+import { useExpenses } from "../../_hooks/expenses-provider"
+import moment from "moment"
+import { monthsList } from "../../../../constants/months"
 
 const TimeFrameOptions = () => {
 	const { timeFrame, update } = useExpenseViewStore(state => state)
+	const { setSelectedMonth, setSelectedQuarter, setSelectedYear } =
+		useExpenses()
 	const { isOpen } = useNavbar()
 
 	const onTimeFrameChange = (newTimeFrame: ExpensesTimeFrameTypes) => {
 		update({ timeFrame: newTimeFrame })
+		if (newTimeFrame === ExpensesTimeFrameTypes.Month) {
+			const currentMonth = monthsList[moment().month()]
+			setSelectedMonth(currentMonth)
+			setSelectedQuarter(null)
+			setSelectedYear(null)
+		}
+
+		if (newTimeFrame === ExpensesTimeFrameTypes.Quarter) {
+			const currentQuarter = moment().quarter()
+			setSelectedQuarter(currentQuarter)
+			setSelectedMonth(null)
+			setSelectedYear(null)
+		}
+
+		if (newTimeFrame === ExpensesTimeFrameTypes.Year) {
+			const currentYear = moment().year()
+			setSelectedYear(currentYear)
+			setSelectedMonth(null)
+			setSelectedQuarter(null)
+		}
 	}
 
 	const TimeFrameButton = () => {
