@@ -1,8 +1,8 @@
 import Icons from "../../components/shared/icons"
-import { ExpenseEntity } from "../../entities/expense.entity"
+import { RecentExpense } from "../../entities/home.entity"
 import { useHome } from "../_hooks/useHome"
 
-const ExpenseItem = ({ expense }: { expense: ExpenseEntity }) => {
+const ExpenseItem = ({ expense }: { expense: RecentExpense }) => {
 	return (
 		<div className="bg-white rounded-lg shadow p-2 dark:bg-foreground-50">
 			<div className="flex items-center gap-2 justify-between">
@@ -10,7 +10,7 @@ const ExpenseItem = ({ expense }: { expense: ExpenseEntity }) => {
 				<div className="flex items-center gap-1">
 					<div className="font-semibold">$</div>
 					<div>{expense.amount}</div>
-					<div>{expense.currency}</div>
+					<div>{expense.symbol}</div>
 				</div>
 			</div>
 		</div>

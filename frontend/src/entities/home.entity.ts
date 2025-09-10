@@ -1,9 +1,7 @@
-import { ExpenseEntity } from "./expense.entity"
-
 export interface HomeEntity {
 	general_totals: GeneralTotals
 	category_breakdown: CategoryBreakdown[]
-	recent_expenses: ExpenseEntity[]
+	recent_expenses: RecentExpense[]
 }
 
 export interface GeneralTotals {
@@ -15,4 +13,11 @@ export interface CategoryBreakdown {
 	id: number
 	name: string
 	total: number
+}
+
+export interface RecentExpense {
+	description: string
+	amount: number
+	currency_name: string
+	symbol: string
 }
