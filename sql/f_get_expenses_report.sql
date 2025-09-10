@@ -7,9 +7,12 @@ begin
 				e.*,
 				c.color,
 				c."name" category_name,
-				c.icon
+				c.icon,
+				c2.name currency_name,
+				c2.symbol
 			from expenses e
 			left join categories c on e.category_id = c.id
+			left join currencies c2 on e.currency::int = c2.id
 			where e.user_id = f_get_expenses_report.user_id
 		), expenses_ds as (
 			select * from expenses_raw
