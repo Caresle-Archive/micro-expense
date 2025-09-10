@@ -14,7 +14,7 @@ class BudgetAlertController extends Controller
      */
     public function index()
     {
-        $budgets = BudgetAlert::query()->orderByDesc("created_at")->all();
+        $budgets = BudgetAlert::query()->orderByDesc("created_at")->get();
 
         return response()->json(BudgetAlertResource::collection($budgets));
     }
