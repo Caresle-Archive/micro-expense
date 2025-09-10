@@ -25,11 +25,13 @@ export default function LoginPage() {
 	return (
 		<div className="bg-slate-200 h-screen w-full flex flex-col justify-center items-center dark:bg-foreground-50">
 			<form
-				className="bg-white rounded-lg h-[50vh] w-1/3 shadow border flex flex-col gap-2 p-2 dark:bg-foreground-100"
+				className="bg-white rounded-lg h-[50vh] w-1/3 shadow border flex flex-col gap-2 p-2 dark:bg-foreground-100/50 dark:border-foreground-50"
 				onSubmit={onSubmit}
 			>
 				<div className="flex-1">
-					<h1 className="font-semibold text-center text-lg">Micro Expenses</h1>
+					<h1 className="font-semibold text-center text-lg dark:text-foreground">
+						Micro Expenses
+					</h1>
 					<div className="size-48 bg-foreground-300 rounded-full mx-auto flex items-center justify-center text-5xl">
 						E
 					</div>
