@@ -10,13 +10,12 @@ import {
 	DropdownItem,
 	DropdownMenu,
 	DropdownTrigger,
-	Select,
-	SelectItem,
 } from "@heroui/react"
 import Icons from "../../../../components/shared/icons"
 import { useNavbar } from "../../../../hook/use-navbar"
 import FilterByQuarter from "./filter-by-quarter"
 import FilterByYear from "./filter-by-year"
+import FilterByMonth from "./filter-by-month"
 
 const TimeFrameOptions = () => {
 	const { timeFrame, update } = useExpenseViewStore(state => state)
@@ -99,41 +98,6 @@ const TimeFrameOptions = () => {
 		)
 	}
 	return <>{!isOpen ? <TimeFrameButton /> : <TimeFramerDropdown />}</>
-}
-
-const FilterByMonth = () => {
-	const months = [
-		"January",
-		"February",
-		"March",
-		"April",
-		"May",
-		"June",
-		"July",
-		"August",
-		"September",
-		"October",
-		"November",
-		"December",
-	]
-
-	return (
-		<div className="w-1/4">
-			<Select aria-label="Month" placeholder="Month">
-				{months.map(month => {
-					return (
-						<SelectItem
-							textValue={month}
-							key={month}
-							className="dark:text-foreground-500"
-						>
-							{month}
-						</SelectItem>
-					)
-				})}
-			</Select>
-		</div>
-	)
 }
 
 const FiltersByTimeFrame = () => {

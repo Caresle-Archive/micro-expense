@@ -1,9 +1,27 @@
 import { Select, SelectItem } from "@heroui/react"
+import { useExpenses } from "../../_hooks/expenses-provider"
 
 export default function FilterByQuarter() {
+	const {
+		selectedQuarter,
+		setSelectedMonth,
+		setSelectedYear,
+		setSelectedQuarter,
+	} = useExpenses()
+
 	return (
 		<div className="w-1/4">
-			<Select aria-label="Quarter" placeholder="Quarter">
+			<Select
+				aria-label="Quarter"
+				placeholder="Quarter"
+				selectedKeys={[selectedQuarter?.toString() || ""]}
+				onSelectionChange={keys => {
+					if (keys.currentKey === null) return
+					setSelectedQuarter(keys.currentKey as unknown as number)
+					setSelectedMonth(null)
+					setSelectedYear(null)
+				}}
+			>
 				<SelectItem textValue="Q1" key="1" className="dark:text-foreground-500">
 					Q1
 				</SelectItem>
