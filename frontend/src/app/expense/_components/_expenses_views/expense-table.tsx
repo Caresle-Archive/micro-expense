@@ -19,7 +19,7 @@ import { useExpenseStore } from "../../_states/expense.state"
 import moment from "moment"
 
 export default function ExpenseTable() {
-	const { expenses } = useExpenses()
+	const { filteredExpenses } = useExpenses()
 	const { update: updateEdit } = useExpenseStore(state => state)
 	const { update: updateDelete } = useExpenseDeleteStore(state => state)
 
@@ -136,7 +136,7 @@ export default function ExpenseTable() {
 					<TableColumn key={"actions"}>Actions</TableColumn>
 				</TableHeader>
 				<TableBody
-					items={expenses}
+					items={filteredExpenses}
 					emptyContent={
 						<div className="flex-1 h-full flex items-center justify-center overflow-y-auto">
 							No expenses found
